@@ -1,0 +1,113 @@
+/*
+  HamilRoute — Identidade Visual Acadêmica e Tecnológica
+  Projeto: Grafos Hamiltonianos aplicados a Roteiros Turísticos Inteligentes (Porto Ferreira - SP)
+  Curso: Desenvolvimento de Software Multiplataforma — 2º semestre
+  Disciplina: Matemática da Computação
+
+  NOTA: @import Google Fonts removido intencionalmente para garantir
+  compatibilidade offline (file://). Fontes do sistema são usadas como fallback.
+*/
+
+:root {
+  /* --- TIPOGRAFIA --- */
+  --hr-font-title: 'Outfit', system-ui, sans-serif;
+  --hr-font-body: 'Inter', system-ui, sans-serif;
+  --hr-font-code: 'Fira Code', ui-monospace, monospace;
+
+  --hr-font-size-title: 2.5rem;      /* 40px */
+  --hr-font-size-subtitle: 1.5rem;   /* 24px */
+  --hr-font-size-body: 1.0rem;       /* 16px */
+  --hr-font-size-caption: 0.875rem;  /* 14px */
+  --hr-font-size-code: 0.875rem;     /* 14px */
+
+  --hr-font-weight-regular: 400;
+  --hr-font-weight-medium: 500;
+  --hr-font-weight-bold: 700;
+
+  /* --- ESPAÇAMENTO & GRID --- */
+  --hr-spacing-xs: 0.25rem;  /* 4px */
+  --hr-spacing-sm: 0.5rem;   /* 8px */
+  --hr-spacing-md: 1.0rem;   /* 16px */
+  --hr-spacing-lg: 1.5rem;   /* 24px */
+  --hr-spacing-xl: 2.0rem;   /* 32px */
+  --hr-spacing-xxl: 3.0rem;  /* 48px */
+
+  /* --- SLIDES 16:9 (1920x1080) --- */
+  --hr-slide-width: 1920px;
+  --hr-slide-height: 1080px;
+  --hr-slide-margin-y: 54px;
+  --hr-slide-margin-x: 96px;
+  --hr-slide-safe-y: 108px;
+  --hr-slide-safe-x: 192px;
+
+  /* --- CONFIGURAÇÕES DO GRAFO --- */
+  --hr-graph-node-size: 48px;
+  --hr-graph-node-border-width: 2px;
+  --hr-graph-edge-width: 2px;
+  --hr-graph-edge-active-width: 4px;
+
+  /* --- COMPONENTES --- */
+  --hr-card-radius: 12px;
+  --hr-card-border: 1px solid var(--hr-border);
+  --hr-transition-fast: 150ms ease;
+  --hr-transition-normal: 200ms ease;
+
+  /* --- MODO CLARO (Default) --- */
+  --hr-bg: #F8FAFC;
+  --hr-surface: #FFFFFF;
+  --hr-primary: #1E293B;
+  --hr-primary-light: #334155;
+  --hr-highlight: #FF6B00;
+  --hr-highlight-glow: rgba(255, 107, 0, 0.15);
+  --hr-text: #0F172A;
+  --hr-text-muted: #64748B;
+  --hr-border: #E2E8F0;
+  --hr-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --hr-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+/* --- MODO ESCURO (Suporte Nativo a prefers-color-scheme) --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hr-bg: #0B0F19;
+    --hr-surface: #111827;
+    --hr-primary: #818CF8;
+    --hr-primary-light: #A5B4FC;
+    --hr-highlight: #FF7A00;
+    --hr-highlight-glow: rgba(255, 122, 0, 0.25);
+    --hr-text: #F3F4F6;
+    --hr-text-muted: #9CA3AF;
+    --hr-border: #1F2937;
+    --hr-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --hr-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* --- SUITE DE CLASSES PARA SELEÇÃO MANUAL DE TEMA (Ex: .dark no body) --- */
+body.light {
+  --hr-bg: #F8FAFC;
+  --hr-surface: #FFFFFF;
+  --hr-primary: #1E293B;
+  --hr-primary-light: #334155;
+  --hr-highlight: #FF6B00;
+  --hr-highlight-glow: rgba(255, 107, 0, 0.15);
+  --hr-text: #0F172A;
+  --hr-text-muted: #64748B;
+  --hr-border: #E2E8F0;
+  --hr-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --hr-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+body.dark {
+  --hr-bg: #0B0F19;
+  --hr-surface: #111827;
+  --hr-primary: #818CF8;
+  --hr-primary-light: #A5B4FC;
+  --hr-highlight: #FF7A00;
+  --hr-highlight-glow: rgba(255, 122, 0, 0.25);
+  --hr-text: #F3F4F6;
+  --hr-text-muted: #9CA3AF;
+  --hr-border: #1F2937;
+  --hr-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --hr-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+}

@@ -1,0 +1,27 @@
+/*
+  HamilRoute — Base CSS Compartilhado
+  Estilos de body, tipografia e utilitários usados em 2 ou mais HTMLs.
+*/
+
+/* === BODY BASE === */
+body {
+  font-family: var(--hr-font-body, system-ui, sans-serif);
+  background-color: var(--hr-bg, #F8FAFC);
+  color: var(--hr-text, #0F172A);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === ACESSIBILIDADE === */
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

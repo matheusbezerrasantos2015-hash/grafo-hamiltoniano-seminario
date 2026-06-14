@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HamilRoute — Painel Central v2.0</title>
+  <meta name="description" content="Painel central do projeto HamilRoute — Ciclos Hamiltonianos em roteiros turísticos de Porto Ferreira SP. FATEC Porto Ferreira, DSM 2025.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Fixo -->
+  <header>
+    <div class="header-container">
+      <div class="header-left">
+        <a href="#" class="logo">Hamil<span>Route</span></a>
+        <div class="subtitle">Grafos Hamiltonianos · Roteiros Turísticos · Porto Ferreira SP</div>
+        <div class="subtext">Matemática Discreta · DSM · 2º Semestre · FATEC Porto Ferreira</div>
+      </div>
+      <div class="header-timer" id="timer-widget">
+        <div class="timer-display" id="timer-display">00:00</div>
+        <div class="timer-controls">
+          <button id="btn-timer-start" onclick="timerToggle()" class="timer-btn timer-btn-start">▶ Iniciar</button>
+          <button onclick="timerReset()" class="timer-btn timer-btn-reset">↺</button>
+        </div>
+        <div class="timer-meta">
+          <span id="timer-meta-label">Meta:</span>
+          <select id="timer-meta-select" onchange="timerSetMeta(this.value)" class="timer-select">
+            <option value="0">Livre</option>
+            <option value="10">10 min</option>
+            <option value="15" selected>15 min</option>
+            <option value="20">20 min</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corpo Principal -->
+  <main>
+
+    <!-- Painel de Dados Rápidos -->
+    <section class="quick-badges-container">
+      <div class="quick-badge">|V| = 7 vértices</div>
+      <div class="quick-badge">|E| do ciclo = 7</div>
+      <div class="quick-badge">K₇ = 21 arestas</div>
+      <div class="quick-badge">7! = 5.040 combinações</div>
+      <div class="quick-badge">Mapa real · Leaflet.js</div>
+      <div class="quick-badge">4 modos de transporte</div>
+    </section>
+
+    <!-- Grid de Cards de Artefatos -->
+    <section class="cards-grid" id="cards-grid">
+
+      <!-- ── CARD 1: SLIDES ── -->
+      <div class="card" id="card-1">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-icon-container">
+              <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="2" y1="17" x2="22" y2="17"></line>
+                <line x1="6" y1="8" x2="18" y2="8"></line>
+                <line x1="6" y1="12" x2="14" y2="12"></line>
+                <path d="M12 17v4"></path>
+                <path d="M8 21h8"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="card-tag">Apresentação</span>
+              <h3 class="card-title">Slides da Apresentação</h3>
+              <p class="card-desc">11 slides navegáveis — teoria, modelagem, busca hamiltoniana e demo ao vivo</p>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <a href="apresentacao_slides.html" target="_blank" class="card-btn">Abrir em tela cheia</a>
+            <span class="card-shortcut">Alt+1 · Ctrl⇧1</span>
+          </div>
+        </div>
+        <!-- Preview inline -->
+        <div class="preview-container preview-slides">
+          <iframe
+            src="apresentacao_slides.html"
+            class="preview-iframe"
+            id="preview-slides"
+            scrolling="no"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+          <div class="preview-overlay" onclick="window.open('apresentacao_slides.html','_blank')">
+            <span class="preview-overlay-label">Clique para abrir em tela cheia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD 2: SIMULADOR ── -->
+      <div class="card" id="card-2">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-icon-container">
+              <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="3"></circle>
+                <circle cx="5" cy="12" r="3"></circle>
+                <circle cx="19" cy="12" r="3"></circle>
+                <circle cx="12" cy="19" r="3"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="7.12" y1="10.12" x2="16.88" y2="13.88"></line>
+                <line x1="16.88" y1="10.12" x2="7.12" y2="13.88"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="card-tag">Demo ao vivo</span>
+              <h3 class="card-title">Simulador do Grafo</h3>
+              <p class="card-desc">Mapa real de Porto Ferreira · Rota Hamiltoniana · 4 modos de transporte</p>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <a href="simulador_hamiltoniano.html" target="_blank" class="card-btn">Abrir simulador</a>
+            <span class="card-shortcut">Alt+2 · Ctrl⇧2</span>
+          </div>
+        </div>
+        <!-- Preview inline: SVG estático (Leaflet não inicializa em iframe com pointer-events:none) -->
+        <div class="preview-container preview-simulador" onclick="window.open('simulador_hamiltoniano.html','_blank')" style="cursor:pointer">
+          <div class="preview-simulador-estatico">
+            <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <!-- Arestas K₇ — estilo inativo -->
+              <g stroke="#CBD5E1" stroke-width="1" opacity="0.5">
+                <line x1="260" y1="160" x2="140" y2="90"/>  <!-- PC-PE -->
+                <line x1="260" y1="160" x2="220" y2="130"/> <!-- PC-IM -->
+                <line x1="260" y1="160" x2="330" y2="120"/> <!-- PC-MH -->
+                <line x1="260" y1="160" x2="180" y2="240"/> <!-- PC-RM -->
+                <line x1="260" y1="160" x2="350" y2="170"/> <!-- PC-CC -->
+                <line x1="260" y1="160" x2="460" y2="100"/> <!-- PC-LC -->
+                <line x1="140" y1="90"  x2="220" y2="130"/> <!-- PE-IM -->
+                <line x1="140" y1="90"  x2="330" y2="120"/> <!-- PE-MH -->
+                <line x1="140" y1="90"  x2="180" y2="240"/> <!-- PE-RM -->
+                <line x1="140" y1="90"  x2="350" y2="170"/> <!-- PE-CC -->
+                <line x1="140" y1="90"  x2="460" y2="100"/> <!-- PE-LC -->
+                <line x1="220" y1="130" x2="330" y2="120"/> <!-- IM-MH -->
+                <line x1="220" y1="130" x2="180" y2="240"/> <!-- IM-RM -->
+                <line x1="220" y1="130" x2="350" y2="170"/> <!-- IM-CC -->
+                <line x1="220" y1="130" x2="460" y2="100"/> <!-- IM-LC -->
+                <line x1="330" y1="120" x2="180" y2="240"/> <!-- MH-RM -->
+                <line x1="330" y1="120" x2="350" y2="170"/> <!-- MH-CC -->
+                <line x1="330" y1="120" x2="460" y2="100"/> <!-- MH-LC -->
+                <line x1="180" y1="240" x2="350" y2="170"/> <!-- RM-CC -->
+                <line x1="180" y1="240" x2="460" y2="100"/> <!-- RM-LC -->
+                <line x1="350" y1="170" x2="460" y2="100"/> <!-- CC-LC -->
+              </g>
+              <!-- Ciclo hamiltoniano destacado: PC→PE→IM→MH→CC→LC→RM→PC -->
+              <g stroke="#2563EB" stroke-width="2.5" fill="none" stroke-linecap="round">
+                <line x1="260" y1="160" x2="140" y2="90"/>
+                <line x1="140" y1="90"  x2="220" y2="130"/>
+                <line x1="220" y1="130" x2="330" y2="120"/>
+                <line x1="330" y1="120" x2="350" y2="170"/>
+                <line x1="350" y1="170" x2="460" y2="100"/>
+                <line x1="460" y1="100" x2="180" y2="240"/>
+                <line x1="180" y1="240" x2="260" y2="160"/>
+              </g>
+              <!-- Nós -->
+              <g font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <circle cx="260" cy="160" r="18" fill="#FFF4E6" stroke="#E85D04" stroke-width="2"/>
+                <text x="260" y="160" fill="#E85D04">v₁</text>
+                <circle cx="140" cy="90"  r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="140" y="90"  fill="#2563EB">v₃</text>
+                <circle cx="220" cy="130" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="220" y="130" fill="#2563EB">v₂</text>
+                <circle cx="330" cy="120" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="330" y="120" fill="#2563EB">v₄</text>
+                <circle cx="180" cy="240" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="180" y="240" fill="#2563EB">v₅</text>
+                <circle cx="350" cy="170" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="350" y="170" fill="#2563EB">v₆</text>
+                <circle cx="460" cy="100" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+                <text x="460" y="100" fill="#2563EB">v₇</text>
+              </g>
+              <!-- Label informativo -->
+              <text x="8" y="290" font-size="9" fill="#94A3B8" font-family="monospace">K₇ com ciclo hamiltoniano · clique para abrir o simulador</text>
+            </svg>
+          </div>
+          <div class="preview-overlay">
+            <span class="preview-overlay-label">Abrir simulador interativo</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Checklist de Apresentação -->
+    <details class="checklist-section">
+      <summary class="checklist-summary">
+        <span>Checklist do dia da apresentação</span>
+        <svg class="summary-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </summary>
+      <div class="checklist-content">
+
+        <div class="checklist-group">
+          <h4>Antes de entrar na sala</h4>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-1">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Abrir o index.html no Chrome</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-2">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Testar Alt+1 até Alt+3</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-3">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Verificar se o mapa do simulador carregou (requer internet)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-4">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Colocar Chrome em tela cheia (F11)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-5">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Desativar notificações do sistema</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-antes-6">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Testar o projetor com a apresentação aberta</span>
+          </label>
+        </div>
+
+        <div class="checklist-group">
+          <h4>Durante a apresentação</h4>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-1">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Slide 1–5: teoria (não pular o slide de Euler vs Hamilton)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-2">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Slide 7–8: modelagem + grafo K₇ de Porto Ferreira</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-3">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Abrir simulador (Alt+2) ao chegar no slide 10</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-4">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Demonstrar Rota Hamiltoniana Otimizada — botão "Rota Hamiltoniana"</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-5">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Mostrar 4 modos de transporte — trocar de "a pé" para "carro"</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-durante-6">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">Slide 9: comparativo — mencionar 39% de eficiência</span>
+          </label>
+
+        </div>
+
+        <div class="checklist-group">
+          <h4>Pontos de arguição (prepare resposta)</h4>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-arg-1">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">"Por que trilha não pode repetir aresta?" — aresta BC = CB</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-arg-2">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">"Como calculou 2h46min?" — 13.8km ÷ 5km/h (caminhada)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-arg-3">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">"Por que o laranja só em elementos grandes?" — contraste WCAG</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-arg-4">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">"Qual a diferença de Euler para Hamilton?" — Euler percorre arestas, Hamilton percorre vértices (slide 4)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" id="chk-arg-5">
+            <span class="checkbox-custom"></span>
+            <span class="checklist-text">"Por que usar Leaflet?" — Mapa real torna a aplicação concreta e verificável</span>
+          </label>
+        </div>
+
+      </div>
+    </details>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Abra este arquivo no Chrome · Todos os arquivos devem estar na mesma pasta · O simulador requer internet para carregar o mapa OpenStreetMap</p>
+  </footer>
+
+  <!-- Scripts Interativos -->
+  <script src="js/index.js" defer></script>
+</body>
+</html>
