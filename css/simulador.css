@@ -68,7 +68,6 @@ header p {
   grid-template-columns: 7fr 3fr;
   gap: 24px;
   flex-grow: 1;
-  min-width: 1200px; /* Garante estabilidade no projetor */
 }
 
 /* === CANVAS DO GRAFO === */
@@ -93,7 +92,7 @@ header p {
   overflow: hidden;
 }
 
-.canvas-container svg {
+.canvas-container > svg:not(.leaflet-container svg) {
   width: 100%;
   height: 100%;
 }
@@ -165,6 +164,17 @@ header p {
 
 .btn-hamilton:hover:not(:disabled) {
   background-color: var(--cor-azul);
+  color: white;
+}
+
+.btn-dijkstra {
+  background-color: #F3E8FF;
+  color: #7C3AED;
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+.btn-dijkstra:hover:not(:disabled) {
+  background-color: #7C3AED;
   color: white;
 }
 
@@ -370,6 +380,27 @@ header p {
   background-color: #f1f5f9;
   width: 100%;
   height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* O reset.css global aplica "max-width: 100%; display: block;" em TODO <svg>
+   da página. Isso é ótimo para imagens soltas, mas quebra o SVG interno que
+   o Leaflet usa para desenhar as rotas (polylines): ele fica espremido/
+   cortado e a linha da rota some do mapa.
+   Este bloco desfaz o reset especificamente para os SVGs do Leaflet. */
+.leaflet-container svg,
+.leaflet-overlay-pane svg,
+.leaflet-pane svg {
+  max-width: none !important;
+  max-height: none !important;
+  width: auto !important;
+  height: auto !important;
+  display: block !important;
 }
 
 .marcador-container {
@@ -377,32 +408,44 @@ header p {
   flex-direction: column;
   align-items: center;
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
 }
 
 .no-marcador {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   background-color: var(--cor-superficie);
   border: 2px solid var(--cor-primaria);
   border-radius: 50%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-  transition: all 0.2s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.8);
+  transition: all 0.25s ease;
   cursor: pointer;
+  position: relative;
+  user-select: none;
 }
 
 .no-marcador:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
   border-color: var(--cor-azul);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.9);
+  z-index: 100;
+}
+
+.no-marcador .no-icone {
+  font-size: 15px;
+  line-height: 1;
+  margin-bottom: 1px;
 }
 
 .no-marcador .no-rotulo {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1;
   color: var(--cor-primaria);
   font-family: var(--fonte-codigo);
 }
@@ -410,19 +453,19 @@ header p {
 /* Legenda do Marcador */
 .no-legenda {
   position: absolute;
-  top: 50px;
+  top: 48px;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: 11px;
-  font-weight: 600;
-  color: var(--cor-primaria);
-  background-color: rgba(255, 255, 255, 0.85);
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--cor-borda);
+  font-weight: 700;
+  color: #0F172A;
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
   pointer-events: none;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
   z-index: 1000;
   transition: all 0.2s ease;
 }
@@ -431,29 +474,33 @@ header p {
   background-color: var(--cor-superficie);
   color: var(--cor-azul);
   border-color: var(--cor-azul);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
 }
 
 /* Estados dos Marcadores */
-.no-marcador.ativo {
+.no-marcador.ativo, .no-marcador.visitando {
   border-color: var(--cor-azul) !important;
   background-color: var(--cor-azul-claro) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 3px 8px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.1);
 }
-.no-marcador.ativo .no-rotulo {
+.no-marcador.ativo .no-rotulo, .no-marcador.visitando .no-rotulo {
   color: var(--cor-azul) !important;
 }
 
-.no-marcador.hamiltoniano {
+.no-marcador.hamiltoniano, .no-marcador.visitado {
   border-color: var(--cor-verde) !important;
   background-color: var(--cor-verde-claro) !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3), 0 2px 6px rgba(0, 0, 0, 0.15) !important;
 }
-.no-marcador.hamiltoniano .no-rotulo {
+.no-marcador.hamiltoniano .no-rotulo, .no-marcador.visitado .no-rotulo {
   color: var(--cor-verde) !important;
 }
-
 
 .no-marcador.destacado {
   border-color: #FF6B00 !important;
   background-color: #FFF7ED !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.3), 0 3px 8px rgba(0,0,0,0.2) !important;
 }
 .no-marcador.destacado .no-rotulo {
   color: #FF6B00 !important;
@@ -463,7 +510,10 @@ header p {
 .no-marcador.partida {
   border-color: #E85D04 !important;
   background-color: #FFF4E6 !important;
-  box-shadow: 0 0 10px rgba(232, 93, 4, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.3), 0 3px 8px rgba(0,0,0,0.2) !important;
+}
+.no-marcador.partida .no-rotulo {
+  color: #E85D04 !important;
 }
 .no-marcador.partida::after {
   content: '★';
@@ -481,6 +531,74 @@ header p {
   justify-content: center;
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   z-index: 10;
+}
+
+/* Ponto de Destino Especial (Roxo + Bandeira 🏁) */
+.no-marcador.destino {
+  border-color: #7C3AED !important;
+  background-color: #F3E8FF !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3), 0 3px 8px rgba(0,0,0,0.2) !important;
+}
+.no-marcador.destino .no-rotulo {
+  color: #7C3AED !important;
+}
+.no-marcador.destino::after {
+  content: '🏁';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #7C3AED;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.no-marcador.dijkstra {
+  border-color: #7C3AED !important;
+  background-color: #F3E8FF !important;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25), 0 3px 8px rgba(0, 0, 0, 0.2) !important;
+}
+.no-marcador.dijkstra .no-rotulo {
+  color: #7C3AED !important;
+}
+
+.badge-destino {
+  font-family: var(--fonte-principal);
+  font-weight: 500;
+  font-size: 13px;
+  color: #7C3AED;
+  background-color: #F3E8FF;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.btn-definir-destino {
+  margin-top: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #F3E8FF;
+  color: #7C3AED;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-definir-destino:hover {
+  background-color: #7C3AED;
+  color: white;
 }
 
 /* === TRANSPORT SELECTION === */
@@ -1154,3 +1272,236 @@ header p {
 }
 
 
+
+/* === STATUS DO ROTEAMENTO REAL (OSRM) === */
+.status-roteamento {
+  margin-top: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-secundaria);
+  background-color: #F8FAFC;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.status-roteamento.pronto {
+  color: #15803D;
+  background-color: #F0FDF4;
+  border-color: rgba(21, 128, 61, 0.2);
+}
+
+.status-roteamento.indisponivel {
+  color: #B45309;
+  background-color: #FFFBEB;
+  border-color: rgba(180, 83, 9, 0.2);
+}
+
+/* === CONTROLES DE ESCALA (pontos extras) === */
+.controles-escala {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+/* ============================================================
+   RESPONSIVIDADE MOBILE — viewports abaixo de 768px
+   Para visitantes do estande que acessam via celular.
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Menos padding no body em telas pequenas */
+  body {
+    padding: 12px;
+  }
+
+  /* Cabeçalho: empilha logotipo e meta acadêmica */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+
+  header p {
+    font-size: 12px;
+  }
+
+  .meta-academica {
+    font-size: 10px;
+    text-align: left;
+  }
+
+  /* Dashboard: empilha mapa acima, painel lateral abaixo */
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Mapa: altura usável sem ocupar a tela toda */
+  .canvas-container {
+    height: 55vh;
+    min-height: 280px;
+  }
+
+  /* Legenda do mapa menor em tela estreita */
+  .legenda-mapa {
+    font-size: 11px;
+    min-width: 140px;
+    padding: 8px 10px;
+  }
+
+  /* Telemetria: 2 colunas em vez de 3 em telas pequenas */
+  .telemetria {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* Botões de controle: quebram em múltiplas linhas, área de toque >= 44px */
+  .controles {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    flex: 1 1 calc(50% - 4px); /* dois por linha */
+    min-width: 0;
+    padding: 12px 8px;
+    font-size: 13px;
+    min-height: 44px; /* área de toque mínima */
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Seletor de transporte: wrap com área de toque */
+  .seletor-transporte {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn-transporte {
+    flex: 1 1 calc(50% - 3px);
+    min-height: 44px;
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+
+  /* Controles de modo edição/debug: wrap e área de toque */
+  .controles-extras {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .toggle-edicao {
+    min-height: 44px;
+    padding: 4px 0;
+  }
+
+  /* Checkboxes maiores (área de toque) */
+  .toggle-edicao input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  /* Botão restaurar arestas: ocupa linha inteira */
+  #btn-restaurar {
+    flex: 1 1 100%;
+    margin-left: 0 !important;
+    min-height: 44px;
+  }
+
+  /* Painel lateral: sem altura máxima fixa, sem scroll desnecessário */
+  .painel-lateral {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* Matriz de adjacência: scroll horizontal próprio */
+  #matriz-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Botões de definir partida/destino: área de toque ok */
+  .btn-definir-partida,
+  .btn-definir-destino {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  /* Badge de partida e destino: legíveis em tela estreita */
+  .badge-partida,
+  .badge-destino {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  /* Info cards: fonte legível (>=14px) */
+  .info-card h4 {
+    font-size: 11px;
+  }
+
+  .info-card p,
+  #txt-distancia,
+  #txt-tempo {
+    font-size: 16px !important;
+  }
+
+  /* Título das seções do painel */
+  .titulo-secao {
+    font-size: 14px;
+  }
+
+  /* Métricas inline da rota: 2 colunas */
+  .metricas-inline {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ============================================================
+   MOBILE EXTRA ESTREITO — abaixo de 390px (iPhone SE 375px)
+   ============================================================ */
+@media (max-width: 390px) {
+
+  /* Botões de controle: um por linha em telas muito estreitas */
+  .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Mapa um pouco menor pra caber mais conteúdo acima */
+  .canvas-container {
+    height: 48vh;
+    min-height: 240px;
+  }
+
+  /* Telemetria: coluna única */
+  .telemetria {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   PAISAGEM EM CELULAR — largura >= 500px em viewport baixa
+   ============================================================ */
+@media (max-width: 768px) and (orientation: landscape) {
+  .canvas-container {
+    height: 70vw; /* em landscape, mapa proporcional à largura */
+    min-height: 200px;
+    max-height: 380px;
+  }
+
+  /* Botões: quatro em linha em paisagem */
+  .btn {
+    flex: 1 1 calc(25% - 6px);
+  }
+}

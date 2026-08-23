@@ -1,6 +1,6 @@
 # HamilRoute — Grafos Hamiltonianos em Roteiros Turísticos
 
-Projeto acadêmico da disciplina **Matemática Discreta** — Desenvolvimento de Software Multiplataforma (DSM), 2º semestre, FATEC Porto Ferreira.
+Projeto acadêmico da disciplina **Matemática Discreta** — Desenvolvimento de Software Multiplataforma (DSM), 3º semestre, FATEC Porto Ferreira.
 
 Aplicação prática de **Ciclos Hamiltonianos** na otimização de roteiros turísticos para a cidade de **Porto Ferreira — SP**, com mapa real (Leaflet.js + OpenStreetMap), simulador interativo e apresentação de slides.
 
@@ -16,13 +16,16 @@ A resposta é modelar a cidade como um **grafo completo K₇** — onde cada pon
 
 ### Resultado
 
-| Métrica | Rota Comum | Rota Hamiltoniana |
-|---|---|---|
-| Distância | ~13,8 km | ~8,4 km |
-| Tempo a pé | ~2h 46min | ~1h 41min |
-| Revisitas | 3 locais | 0 locais |
+> Estes números são calculados **ao vivo pelo simulador** (busca exata pelo ciclo de menor distância + roteamento real de rua via OSRM quando disponível), então variam conforme o ponto de partida escolhido e a conexão com a internet no momento. Os valores abaixo são um exemplo típico com partida na Praça Central (v₁):
 
-**39% mais eficiente em distância e tempo, com zero revisitas.**
+| Métrica | Rota Gulosa (heurística) | Rota Hamiltoniana (ótima) | Menor Caminho (Dijkstra) |
+|---|---|---|---|
+| Distância | ~23.6 km | ~21.5 km | Menor caminho direto de A para B (ex: 2.1 km para v₁→v₇) |
+| Tempo a pé | ~4h 43min | ~4h 18min | Calculado dinamicamente conforme modal |
+| Método | Vizinho mais próximo (aproximado) | Busca exata por backtracking com poda (ótimo global) | Relaxamento iterativo de arestas $O(n^2)$ |
+| Foco | Ciclo por todos os pontos | Ciclo por TODOS os pontos | Rota ponto-a-ponto entre 2 pontos específicos |
+
+**A rota hamiltoniana é sempre igual ou mais curta que a gulosa** (visita todos os pontos), enquanto o **Dijkstra** resolve o problema distinto de ir de uma origem a um destino específico no menor trajeto possível.
 
 ---
 
@@ -31,7 +34,7 @@ A resposta é modelar a cidade como um **grafo completo K₇** — onde cada pon
 ```
 .
 ├── index.html                    # Painel central — links para slides, simulador e mockup
-├── apresentacao_slides.html       # Apresentação de 11 slides (navegação por teclado)
+├── apresentacao_slides.html       # Apresentação de 9 slides (navegação por teclado)
 ├── simulador_hamiltoniano.html    # Simulador interativo com mapa real de Porto Ferreira
 ├── leaflet.js / leaflet.css       # Biblioteca de mapas (Leaflet.js v1.9.4)
 ├── images/                        # Ícones de marcadores do Leaflet
@@ -110,8 +113,9 @@ O projeto é **100% estático** — HTML, CSS e JavaScript puro, sem frameworks 
 |---|---|
 | Matheus Bezerra | Desenvolvedor Fullstack — arquitetura, algoritmo hamiltoniano, simulador |
 | Lucas Galvão | Desenvolvedor Frontend — design, slides, visualização do grafo |
+| André | [preencher: semestre, função no projeto e área de interesse] |
 
-**Disciplina:** Matemática Discreta · DSM · 2º Semestre · 2025
+**Disciplina:** Matemática Discreta · DSM · 3º Semestre · 2025
 **Instituição:** FATEC Porto Ferreira
 
 ---

@@ -1,0 +1,10 @@
+# Configuração do Netlify para o HamilRoute
+# Site 100% estático — sem build step necessário.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

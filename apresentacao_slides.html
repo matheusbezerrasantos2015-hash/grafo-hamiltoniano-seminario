@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grafos Hamiltonianos — HamilRoute · DSM 2025</title>
+  <title>Grafos Hamiltonianos & Dijkstra — HamilRoute · DSM 2025</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/slides_apresentacao.css">
 </head>
 <body>
 
-<div id="prog" style="width:9.09%"></div>
+<div id="prog" style="width:11.11%"></div>
 <div id="nav-hint">
   <span class="kbd">←</span><span class="kbd">→</span> navegar &nbsp;|&nbsp; <span class="kbd">Espaço</span> avançar
 </div>
@@ -34,21 +34,16 @@
     <line x1="960" y1="900" x2="660" y2="780" stroke="#60A5FA" stroke-width="2"/>
     <line x1="660" y1="780" x2="560" y2="400" stroke="#60A5FA" stroke-width="2"/>
     <line x1="560" y1="400" x2="960" y2="200" stroke="#60A5FA" stroke-width="2"/>
-    <line x1="960" y1="540" x2="960" y2="200" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <line x1="960" y1="540" x2="1360" y2="400" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <line x1="960" y1="540" x2="1260" y2="780" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <line x1="960" y1="540" x2="660" y2="780" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <line x1="960" y1="540" x2="560" y2="400" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6 4"/>
   </svg>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 180px 80px;">
-    <span style="font-family:var(--mono);font-size:13px;color:#E85D04;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;">Matemática Discreta · DSM 2º Semestre · FATEC Porto Ferreira</span>
-    <h1 style="font-family:var(--serif);font-size:100px;color:#F0EEE8;line-height:.95;letter-spacing:-3px;margin-bottom:28px;">Grafos<br><span style="color:#60A5FA;">Hamiltonianos</span></h1>
-    <p style="font-size:28px;color:#64748B;font-weight:300;max-width:780px;line-height:1.4;margin-bottom:52px;">Aplicação prática em roteiros turísticos inteligentes para <span style="color:#94A3B8;font-weight:500;">Porto Ferreira — SP</span></p>
+    <span style="font-family:var(--mono);font-size:13px;color:#E85D04;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;">Matemática Discreta · DSM 3º Semestre · FATEC Porto Ferreira</span>
+    <h1 style="font-family:var(--serif);font-size:96px;color:#F0EEE8;line-height:.95;letter-spacing:-3px;margin-bottom:28px;">HamilRoute<br><span style="color:#60A5FA;">Grafos & Roteirização</span></h1>
+    <p style="font-size:26px;color:#64748B;font-weight:300;max-width:820px;line-height:1.4;margin-bottom:48px;">Otimização de roteiros turísticos e caminho mínimo em <span style="color:#94A3B8;font-weight:500;">Porto Ferreira — SP</span></p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
       <span class="badge b-white">Porto Ferreira SP</span>
       <span class="badge b-white">7 Pontos Turísticos Reais</span>
-      <span class="badge b-white">Ciclo Hamiltoniano</span>
-
+      <span class="badge b-blue">Ciclo Hamiltoniano O(n!)</span>
+      <span class="badge b-orange">Dijkstra O(n²)</span>
       <span class="badge b-white">Mapa Real · Leaflet.js</span>
     </div>
   </div>
@@ -56,359 +51,358 @@
     <div class="secoes-barra" id="secoes-barra-s1">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
     <div class="footer-left">FATEC Porto Ferreira — Centro Paula Souza <div class="footer-dots" id="d1"></div></div>
-    <span class="slide-num">01 / 10</span>
+    <span class="slide-num">01 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 2 — EQUIPE ══════ -->
+<!-- ══════ SLIDE 2 — O QUE É UM GRAFO (NOVO) ══════ -->
 <div class="slide" id="s2">
   <div class="sec-bar" style="background:var(--sec1);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:72px 140px 80px;">
-    <div style="margin-bottom:56px;">
-      <span style="font-family:var(--mono);font-size:13px;color:#E85D04;letter-spacing:3px;text-transform:uppercase;">Seção 01 — Equipe</span>
-      <h2 style="font-family:var(--serif);font-size:60px;color:#F0EEE8;margin-top:10px;line-height:1;">Quem somos</h2>
+  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
+    <div style="margin-bottom:32px;padding-bottom:16px;border-bottom:1.5px solid var(--border);">
+      <span style="font-family:var(--mono);font-size:12px;color:#E85D04;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 01 — Conceitos Básicos</span>
+      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">O que é um Grafo?</h2>
     </div>
-    <div style="display:flex;gap:48px;flex:1;align-items:center;">
-      <!-- Matheus -->
-      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:52px 48px;display:flex;flex-direction:column;align-items:center;text-align:center;">
-        <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#1D4ED8,#E85D04);display:flex;align-items:center;justify-content:center;margin-bottom:28px;font-family:var(--serif);font-size:52px;color:white;box-shadow:0 0 40px rgba(29,78,216,.3);">MB</div>
-        <h3 style="font-family:var(--serif);font-size:36px;color:#F0EEE8;margin-bottom:6px;">Matheus Bezerra</h3>
-        <span style="font-family:var(--mono);font-size:13px;color:#E85D04;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;display:block;">Desenvolvedor Fullstack</span>
-        <p style="font-size:16px;color:#64748B;line-height:1.65;">Responsável pela arquitetura da aplicação, implementação do algoritmo hamiltoniano e desenvolvimento do simulador interativo.</p>
-        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;justify-content:center;">
-          <span class="badge b-white" style="font-size:12px;">JavaScript</span>
-          <span class="badge b-white" style="font-size:12px;">PHP</span>
-          <span class="badge b-white" style="font-size:12px;">MySQL</span>
+    <div class="grid2" style="flex:1;align-items:center;gap:56px;">
+      <div>
+        <div class="callout" style="margin-bottom:24px;">
+          <p>Um <strong>Grafo G = (V, E)</strong> é uma estrutura matemática composta por um conjunto de <strong>Vértices (V)</strong> conectados por <strong>Arestas (E)</strong>. É o modelo fundamental da ciência da computação para representar redes e mapas.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+            <div style="font-size:32px;color:var(--blue);">⬤</div>
+            <div>
+              <h3 style="font-size:16px;margin-bottom:2px;">Vértices (V) — Os Nós</h3>
+              <p style="font-size:13px;color:var(--ink-light);">Representam os pontos de interesse. No HamilRoute: os <strong>7 locais turísticos</strong> de Porto Ferreira.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+            <div style="font-size:32px;color:var(--accent);">—</div>
+            <div>
+              <h3 style="font-size:16px;margin-bottom:2px;">Arestas (E) — As Ligações</h3>
+              <p style="font-size:13px;color:var(--ink-light);">Representam as conexões entre vértices. No HamilRoute: as <strong>vias urbanas e ruas</strong> da cidade.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+            <div style="font-size:32px;color:var(--green);">⚖️</div>
+            <div>
+              <h3 style="font-size:16px;margin-bottom:2px;">Peso (W) — O Custo</h3>
+              <p style="font-size:13px;color:var(--ink-light);">O valor associado a cada aresta. No HamilRoute: a <strong>distância real (km)</strong> calculada via OSRM.</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div style="width:1px;height:320px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.12),transparent);flex-shrink:0;"></div>
-      <!-- Lucas -->
-      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:52px 48px;display:flex;flex-direction:column;align-items:center;text-align:center;">
-        <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#15803D,#1D4ED8);display:flex;align-items:center;justify-content:center;margin-bottom:28px;font-family:var(--serif);font-size:52px;color:white;box-shadow:0 0 40px rgba(21,128,61,.3);">LG</div>
-        <h3 style="font-family:var(--serif);font-size:36px;color:#F0EEE8;margin-bottom:6px;">Lucas Galvão</h3>
-        <span style="font-family:var(--mono);font-size:13px;color:#22C55E;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;display:block;">Desenvolvedor Frontend</span>
-        <p style="font-size:16px;color:#64748B;line-height:1.65;">Responsável pelo design da interface, slides e visualização interativa do grafo hamiltoniano.</p>
-        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;justify-content:center;">
-          <span class="badge b-white" style="font-size:12px;">HTML/CSS</span>
-          <span class="badge b-white" style="font-size:12px;">SVG</span>
-          <span class="badge b-white" style="font-size:12px;">UI/UX</span>
+      <!-- SVG esquemático minimalista de grafo ponderado -->
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="card" style="background:var(--bg);padding:32px;align-items:center;width:100%;">
+          <svg viewBox="0 0 400 260" width="360" xmlns="http://www.w3.org/2000/svg">
+            <line x1="80"  y1="60"  x2="320" y2="60"  stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="80"  y1="60"  x2="80"  y2="200" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="320" y1="60"  x2="320" y2="200" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="80"  y1="200" x2="320" y2="200" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="80"  y1="60"  x2="320" y2="200" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <!-- Pesos das arestas -->
+            <rect x="185" y="48" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+            <text x="200" y="64" font-size="12" fill="#1E293B" text-anchor="middle" font-family="monospace" font-weight="bold">1.2km</text>
+
+            <rect x="65" y="120" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+            <text x="80" y="136" font-size="12" fill="#1E293B" text-anchor="middle" font-family="monospace" font-weight="bold">0.8km</text>
+
+            <rect x="305" y="120" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+            <text x="320" y="136" font-size="12" fill="#1E293B" text-anchor="middle" font-family="monospace" font-weight="bold">2.1km</text>
+
+            <rect x="185" y="188" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+            <text x="200" y="204" font-size="12" fill="#1E293B" text-anchor="middle" font-family="monospace" font-weight="bold">1.5km</text>
+
+            <!-- Nós -->
+            <circle cx="80"  cy="60"  r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="320" cy="60"  r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="80"  cy="200" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="320" cy="200" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+
+            <text x="80"  y="60"  fill="#2563EB" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₁</text>
+            <text x="320" y="60"  fill="#2563EB" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₂</text>
+            <text x="80"  y="200" fill="#2563EB" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₄</text>
+            <text x="320" y="200" fill="#2563EB" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₃</text>
+          </svg>
+          <span style="font-family:var(--mono);font-size:12px;color:var(--ink-light);margin-top:12px;">Grafo Ponderado Não-Direcionado G = (V, E, W)</span>
         </div>
       </div>
-    </div>
-    <div style="margin-top:40px;display:flex;gap:20px;align-items:center;">
-      <span style="font-size:14px;color:#374151;">Disciplina:</span>
-      <span class="badge b-white">Matemática Discreta</span>
-      <span class="badge b-white">DSM · 2º Semestre · 2025</span>
-      <span class="badge b-white">FATEC Porto Ferreira</span>
     </div>
   </div>
   <div class="footer">
     <div class="secoes-barra" id="secoes-barra-s2">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Equipe — HamilRoute <div class="footer-dots" id="d2"></div></div>
-    <span class="slide-num">02 / 10</span>
+    <div class="footer-left">Teoria dos Grafos — Conceito Geral <div class="footer-dots" id="d2"></div></div>
+    <span class="slide-num">02 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 3 — O QUE É GRAFO HAMILTONIANO ══════ -->
+<!-- ══════ SLIDE 3 — HAMILTONIANO VS DIJKSTRA (REFORMULADO) ══════ -->
 <div class="slide" id="s3">
   <div class="sec-bar" style="background:var(--sec2);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 02 — Teoria</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">O que é um Grafo Hamiltoniano?</h2>
+  <div style="flex:1;display:flex;flex-direction:column;padding:64px 100px 80px;">
+    <div style="margin-bottom:32px;padding-bottom:16px;border-bottom:1.5px solid var(--border);">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 02 — Teoria & Comparação</span>
+      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Grafo Hamiltoniano vs. Algoritmo de Dijkstra</h2>
     </div>
-    <div class="grid2" style="flex:1;align-items:start;gap:56px;">
-      <div>
-        <div class="callout" style="margin-bottom:28px;">
-          <p>Um <strong>Grafo G = (V, E)</strong> é uma estrutura matemática de <em>vértices</em> (nós) conectados por <em>arestas</em> (ligações). É dito <strong>hamiltoniano</strong> quando contém um ciclo que passa por <strong>todos os vértices exatamente uma vez</strong>.</p>
-        </div>
-        <div class="grid2" style="gap:18px;margin-bottom:24px;">
-          <div class="card" style="padding:24px;">
-            <div style="font-size:28px;margin-bottom:10px;">⬤</div>
-            <h3 style="font-size:18px;">Vértices (V)</h3>
-            <p style="font-size:14px;">Os nós — entidades do sistema. Na nossa aplicação: os pontos turísticos de Porto Ferreira.</p>
+
+    <div class="grid2" style="flex:1;align-items:stretch;gap:48px;">
+
+      <!-- LADO ESQUERDO: Hamiltoniano -->
+      <div style="background:rgba(37,99,235,0.04);border:1px solid rgba(37,99,235,0.2);border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="font-family:var(--serif);font-size:32px;color:var(--blue);">Ciclo Hamiltoniano</h3>
+            <span class="badge b-blue">NP-Completo · O(n!)</span>
           </div>
-          <div class="card" style="padding:24px;">
-            <div style="font-size:28px;margin-bottom:10px;">—</div>
-            <h3 style="font-size:18px;">Arestas (E)</h3>
-            <p style="font-size:14px;">As ligações entre nós. Na nossa aplicação: as vias urbanas entre os locais turísticos.</p>
-          </div>
+          <p style="font-size:15px;color:var(--ink);line-height:1.6;margin-bottom:20px;">
+            Percorre <strong>TODOS os vértices</strong> do grafo exatamente uma vez e retorna ao ponto de origem.
+          </p>
+          <ul style="font-size:14px;color:var(--ink-light);line-height:1.8;padding-left:20px;margin-bottom:24px;">
+            <li><strong>Objetivo:</strong> Roteiro turístico completo (visita 100% dos locais).</li>
+            <li><strong>Formato:</strong> Ciclo fechado (v₁ → v₂ → ... → v₇ → v₁).</li>
+            <li><strong>Complexidade:</strong> Força bruta <code>O(n!)</code> — crescimento fatorial.</li>
+            <li><strong>Problema clássico:</strong> Caixeiro Viajante (TSP).</li>
+          </ul>
         </div>
-        <div class="callout co-orange" style="margin-bottom:16px;">
-          <p><strong>William Rowan Hamilton (1857)</strong> criou o <em>Icosian Game</em> — percorrer um dodecaedro visitando cada vértice exatamente uma vez. A diferença fundamental de Euler: <strong>Hamilton pensa em vértices, Euler pensa em arestas.</strong></p>
-        </div>
-        <div class="callout" style="margin-bottom:0;">
-          <p><strong>Euler (1736) vs Hamilton (1857):</strong> Grafo Euleriano percorre todas as <em>arestas</em> exatamente uma vez. Grafo Hamiltoniano percorre todos os <em>vértices</em> exatamente uma vez. Todo Euleriano não é necessariamente Hamiltoniano.</p>
+        <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;">
+          <span style="font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:700;">Rota Completa · Todos os Pontos Turísticos</span>
         </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:18px;">
-        <div class="card" style="background:var(--bg);align-items:center;padding:32px 20px;">
-          <svg viewBox="0 0 420 280" width="380" xmlns="http://www.w3.org/2000/svg">
-            <line x1="210" y1="40"  x2="350" y2="220" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="210" y1="40"  x2="70"  y2="220" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="350" y1="130" x2="70"  y2="220" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="70"  y1="130" x2="350" y2="220" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <polygon points="210,40 350,130 350,220 210,240 70,220 70,130" fill="rgba(29,78,216,.07)" stroke="#1D4ED8" stroke-width="3.5" stroke-linejoin="round"/>
-            <circle cx="210" cy="40"  r="20" fill="#EFF6FF" stroke="#E85D04" stroke-width="3.5"/>
-            <circle cx="350" cy="130" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="350" cy="220" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="210" cy="240" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="70"  cy="220" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="70"  cy="130" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <text x="210" y="40"  fill="#E85D04" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">A</text>
-            <text x="350" y="130" fill="#1D4ED8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">B</text>
-            <text x="350" y="220" fill="#1D4ED8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">C</text>
-            <text x="210" y="240" fill="#1D4ED8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">D</text>
-            <text x="70"  y="220" fill="#1D4ED8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">E</text>
-            <text x="70"  y="130" fill="#1D4ED8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">F</text>
-            <line x1="30" y1="270" x2="60" y2="270" stroke="#1D4ED8" stroke-width="3"/>
-            <text x="68" y="274" font-size="12" fill="#475569" font-family="sans-serif">Ciclo Hamiltoniano</text>
-            <line x1="200" y1="270" x2="230" y2="270" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 3"/>
-            <text x="238" y="274" font-size="12" fill="#475569" font-family="sans-serif">Arestas extras</text>
-          </svg>
-          <span style="font-family:var(--mono);font-size:12px;color:var(--ink-light);margin-top:4px;">A → B → C → D → E → F → A</span>
+
+      <!-- LADO DIREITO: Dijkstra -->
+      <div style="background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.2);border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="font-family:var(--serif);font-size:32px;color:#7C3AED;">Algoritmo de Dijkstra</h3>
+            <span class="badge" style="background:#F3E8FF;color:#7C3AED;">Polinomial · O(n²)</span>
+          </div>
+          <p style="font-size:15px;color:var(--ink);line-height:1.6;margin-bottom:20px;">
+            Encontra o <strong>Menor Caminho</strong> entre dois pontos específicos (Origem ★ → Destino 🏁).
+          </p>
+          <ul style="font-size:14px;color:var(--ink-light);line-height:1.8;padding-left:20px;margin-bottom:24px;">
+            <li><strong>Objetivo:</strong> Deslocamento direto de A para B.</li>
+            <li><strong>Formato:</strong> Caminho aberto (Origem ★ → Destino 🏁).</li>
+            <li><strong>Complexidade:</strong> Polinomial <code>O(n²)</code> — busca determinística e rápida.</li>
+            <li><strong>Problema clássico:</strong> Navegação GPS (Google Maps / Waze).</li>
+          </ul>
         </div>
-        <div class="callout co-green" style="margin-bottom:0;">
-          <p><strong>NP-Completo:</strong> Determinar se um grafo é hamiltoniano é um dos problemas mais importantes da computação teórica — sem solução polinomial conhecida.</p>
+        <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;">
+          <span style="font-family:var(--mono);font-size:13px;color:#7C3AED;font-weight:700;">Rota Ponto-a-Ponto · Menor Distância Direta</span>
         </div>
       </div>
+
     </div>
   </div>
   <div class="footer">
     <div class="secoes-barra" id="secoes-barra-s3">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Teoria dos Grafos — Hamilton 1857 <div class="footer-dots" id="d3"></div></div>
-    <span class="slide-num">03 / 10</span>
+    <div class="footer-left">Teoria dos Grafos — Hamilton (NP) vs Dijkstra (P) <div class="footer-dots" id="d3"></div></div>
+    <span class="slide-num">03 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 4 — EULER VS HAMILTON ══════ -->
+<!-- ══════ SLIDE 4 — APLICAÇÃO EM PORTO FERREIRA ══════ -->
 <div class="slide" id="s4">
-  <div class="sec-bar" style="background:var(--sec2);"></div>
+  <div class="sec-bar" style="background:var(--sec3);"></div>
   <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 02 — Teoria</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Euler vs Hamilton — qual a diferença?</h2>
+    <div style="margin-bottom:32px;padding-bottom:16px;border-bottom:1.5px solid var(--border);">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Aplicação Prática</span>
+      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">HamilRoute: Porto Ferreira — SP</h2>
     </div>
-
-    <div class="grid2" style="flex:1;align-items:center;gap:64px;">
-
-      <!-- LADO ESQUERDO: Euleriano -->
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <div style="border-left:4px solid #7C3AED;padding-left:20px;margin-bottom:4px;">
-          <h3 style="font-family:var(--serif);font-size:32px;color:var(--ink);margin-bottom:6px;">Grafo Euleriano</h3>
-          <span style="font-family:var(--mono);font-size:12px;color:#7C3AED;letter-spacing:1px;">Leonhard Euler · 1736</span>
+    <div class="grid2" style="flex:1;align-items:start;gap:56px;">
+      <div>
+        <div class="callout co-orange" style="margin-bottom:24px;">
+          <p>Porto Ferreira é a <strong>Capital Nacional da Cerâmica Artística</strong>. O desafio do turista: como visitar todos os 7 pontos turísticos centrais sem revisitar locais e no menor percurso possível?</p>
         </div>
-        <div class="callout" style="background:#F5F3FF;border-color:#DDD6FE;margin-bottom:0;">
-          <p>Percorre todas as <strong>arestas</strong> exatamente uma vez e retorna ao ponto de origem. <em>Cada rua é percorrida uma única vez.</em></p>
+        <div class="card" style="margin-bottom:20px;border-left:4px solid var(--red);">
+          <h3 style="color:var(--red);">Sem Otimização (Rota Típica)</h3>
+          <p style="font-size:14px;color:var(--ink-light);">Turistas percorrem a cidade sem ordem definida — refazem trajetos e passam pelos mesmos locais 3 vezes. Distância típica: <strong>~23.6 km</strong>.</p>
         </div>
-        <!-- SVG grafo euleriano -->
-        <div class="card" style="padding:28px;align-items:center;">
-          <svg viewBox="0 0 320 200" width="300" xmlns="http://www.w3.org/2000/svg">
-            <!-- Grafo com ciclo euleriano: triângulo com diagonal -->
-            <line x1="60" y1="160" x2="160" y2="40"  stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
-            <line x1="160" y1="40"  x2="260" y2="160" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
-            <line x1="260" y1="160" x2="60"  y2="160" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
-            <line x1="60"  y1="160" x2="260" y2="160" stroke="#C4B5FD" stroke-width="2" stroke-dasharray="6 4"/>
-            <circle cx="60"  cy="160" r="20" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
-            <circle cx="160" cy="40"  r="20" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
-            <circle cx="260" cy="160" r="20" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
-            <text x="160"  y="15"  font-size="11" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle" font-family="monospace">A→B→C→A</text>
-            <text x="60"  y="160" font-size="11" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">A</text>
-            <text x="160" y="40"  font-size="11" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">B</text>
-            <text x="260" y="160" font-size="11" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">C</text>
-          </svg>
-          <p style="font-size:13px;color:var(--ink-light);margin-top:8px;text-align:center;">Percorre cada <strong>aresta</strong> uma vez</p>
+        <div class="card" style="border-left:4px solid var(--blue);">
+          <h3 style="color:var(--blue);">Com HamilRoute (Ciclo Ótimo)</h3>
+          <p style="font-size:14px;color:var(--ink-light);">O ciclo hamiltoniano calcula a sequência exata sem redundâncias. Distância reduzida para <strong>~21.5 km reais de rua</strong> — zero revisitas.</p>
+          <span class="badge b-green" style="margin-top:10px;">Percurso Otimizado (Garantia ≤ Gulosa)</span>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span class="badge" style="background:#F5F3FF;color:#7C3AED;">Arestas — 1 vez</span>
-          <span class="badge" style="background:#F5F3FF;color:#7C3AED;">Vértices podem repetir</span>
+        <p style="font-size:12px;color:var(--ink-light);margin-top:8px;">* Exemplo típico com partida em v₁. Os valores exatos são calculados ao vivo pelo simulador.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--ink-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Os 7 Vértices de Porto Ferreira</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--accent-pale);border:1px solid rgba(232,93,4,.2);border-radius:8px;">
+            <span>🏛️</span> <strong>v₁ — Praça Central</strong> <span style="font-size:11px;color:var(--accent);margin-left:auto;font-family:var(--mono);">Partida ★</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>⛪</span> <strong>v₂ — Igreja Matriz</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>🌲</span> <strong>v₃ — Parque Estadual</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>📜</span> <strong>v₄ — Museu Histórico</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>🌊</span> <strong>v₅ — Rio Mogi Guaçu</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>🏢</span> <strong>v₆ — Centro Comercial</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+            <span>🏺</span> <strong>v₇ — Lojas de Cerâmica</strong> <span style="font-size:11px;color:var(--blue);margin-left:auto;font-family:var(--mono);">Destino Padrão 🏁</span>
+          </div>
         </div>
       </div>
-
-      <!-- LADO DIREITO: Hamiltoniano -->
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <div style="border-left:4px solid var(--blue);padding-left:20px;margin-bottom:4px;">
-          <h3 style="font-family:var(--serif);font-size:32px;color:var(--ink);margin-bottom:6px;">Grafo Hamiltoniano</h3>
-          <span style="font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:1px;">William Hamilton · 1857</span>
-        </div>
-        <div class="callout" style="margin-bottom:0;">
-          <p>Percorre todos os <strong>vértices</strong> exatamente uma vez e retorna ao ponto de origem. <em>Cada ponto turístico é visitado uma única vez.</em></p>
-        </div>
-        <!-- SVG grafo hamiltoniano -->
-        <div class="card" style="padding:28px;align-items:center;">
-          <svg viewBox="0 0 320 200" width="300" xmlns="http://www.w3.org/2000/svg">
-            <!-- Grafo completo K4 com ciclo hamiltoniano destacado -->
-            <line x1="60"  y1="160" x2="160" y2="40"  stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="60"  y1="160" x2="260" y2="160" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="160" y1="40"  x2="160" y2="160" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <line x1="260" y1="160" x2="160" y2="160" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <!-- ciclo hamiltoniano: A→B→D→C→A -->
-            <line x1="60"  y1="160" x2="160" y2="40"  stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="160" y1="40"  x2="260" y2="160" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="260" y1="160" x2="160" y2="160" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="160" y1="160" x2="60"  y2="160" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="60"  cy="160" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="160" cy="40"  r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="260" cy="160" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <circle cx="160" cy="160" r="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-            <text x="160" y="15" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace">A→B→C→D→A</text>
-            <text x="60"  y="160" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">A</text>
-            <text x="160" y="40"  font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">B</text>
-            <text x="260" y="160" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">C</text>
-            <text x="160" y="160" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">D</text>
-          </svg>
-          <p style="font-size:13px;color:var(--ink-light);margin-top:8px;text-align:center;">Percorre cada <strong>vértice</strong> uma vez</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <span class="badge b-blue">Vértices — 1 vez</span>
-          <span class="badge b-blue">Arestas podem repetir</span>
-        </div>
-      </div>
-
     </div>
-
-    <!-- Rodapé de comparação -->
-    <div class="callout co-orange" style="margin-top:24px;margin-bottom:0;">
-      <p><strong>No HamilRoute:</strong> usamos o modelo Hamiltoniano pois o objetivo é visitar cada <em>ponto turístico</em> (vértice) exatamente uma vez — não percorrer cada rua (aresta). Um turista não se importa em passar pela mesma rua duas vezes, mas não quer revisitar o mesmo local.</p>
-    </div>
-
   </div>
   <div class="footer">
     <div class="secoes-barra" id="secoes-barra-s4">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Euler 1736 · Hamilton 1857 <div class="footer-dots" id="d4"></div></div>
-    <span class="slide-num">04 / 10</span>
+    <div class="footer-left">HamilRoute — Porto Ferreira SP <div class="footer-dots" id="d4"></div></div>
+    <span class="slide-num">04 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 5 — PARA QUE SERVE ══════ -->
+<!-- ══════ SLIDE 5 — MODELAGEM K7 ══════ -->
 <div class="slide" id="s5">
-  <div class="sec-bar" style="background:var(--sec2);"></div>
+  <div class="sec-bar" style="background:var(--sec3);"></div>
   <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 02 — Teoria</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Para que serve?</h2>
+    <div style="margin-bottom:32px;padding-bottom:16px;border-bottom:1.5px solid var(--border);">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Aplicação Prática</span>
+      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Modelagem: Grafo Completo K₇</h2>
     </div>
-    <div class="callout" style="margin-bottom:32px;">
-      <p>Grafos Hamiltonianos modelam qualquer situação onde é preciso <strong>visitar um conjunto de pontos exatamente uma vez</strong> e retornar ao início — o problema central de roteamento eficiente.</p>
-    </div>
-    <div class="grid4" style="margin-bottom:28px;align-items:start;">
-      <div class="card" style="border-top:4px solid var(--blue);">
-        <div style="font-size:36px;margin-bottom:12px;">🗺️</div>
-        <h3>Google Maps</h3>
-        <p>O modo "Otimizar rota" para múltiplos destinos usa variantes do ciclo hamiltoniano para sugerir a ordem mais eficiente de paradas.</p>
-        <span class="badge b-blue" style="margin-top:14px;">Routing</span>
+    <div class="grid2" style="flex:1;align-items:center;gap:56px;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <svg viewBox="0 0 500 420" width="440" xmlns="http://www.w3.org/2000/svg">
+          <line x1="250" y1="55"  x2="410" y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="250" y1="55"  x2="90"  y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="420" y1="155" x2="90"  y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="420" y1="155" x2="80"  y2="155" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="80"  y1="155" x2="410" y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <!-- Ciclo Hamiltoniano em azul -->
+          <line x1="250" y1="55"  x2="420" y2="155" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="420" y1="155" x2="410" y2="340" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="410" y1="340" x2="250" y2="395" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="250" y1="395" x2="90"  y2="340" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="90"  y1="340" x2="80"  y2="155" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="80"  y1="155" x2="250" y2="215" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="250" y1="215" x2="250" y2="55"  stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+
+          <circle cx="250" cy="55"  r="25" fill="#FFF4E6" stroke="#E85D04" stroke-width="3.5"/>
+          <circle cx="420" cy="155" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+          <circle cx="410" cy="340" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+          <circle cx="250" cy="395" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+          <circle cx="90"  cy="340" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+          <circle cx="80"  cy="155" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+          <circle cx="250" cy="215" r="22" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+
+          <text x="250" y="55"  font-size="11" fill="#E85D04" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₁</text>
+          <text x="420" y="155" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₂</text>
+          <text x="410" y="340" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₄</text>
+          <text x="250" y="395" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₇</text>
+          <text x="90"  y="340" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₆</text>
+          <text x="80"  y="155" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₅</text>
+          <text x="250" y="215" font-size="11" fill="#15803D" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">v₃</text>
+        </svg>
       </div>
-      <div class="card" style="border-top:4px solid var(--accent);">
-        <div style="font-size:36px;margin-bottom:12px;">📦</div>
-        <h3>Logística</h3>
-        <p>UPS, iFood e Correios usam o TSP (Caixeiro Viajante) — derivado direto do hamiltoniano — economizando milhões em combustível.</p>
-        <span class="badge b-orange" style="margin-top:14px;">TSP</span>
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+          <div class="card" style="padding:20px;text-align:center;"><div style="font-family:var(--serif);font-size:42px;color:var(--blue);">7</div><div style="font-size:12px;color:var(--ink-light);">Vértices |V|</div></div>
+          <div class="card" style="padding:20px;text-align:center;"><div style="font-family:var(--serif);font-size:42px;color:var(--blue);">21</div><div style="font-size:12px;color:var(--ink-light);">Arestas em K₇</div></div>
+          <div class="card" style="padding:20px;text-align:center;"><div style="font-family:var(--serif);font-size:42px;color:var(--accent);">7</div><div style="font-size:12px;color:var(--ink-light);">Arestas no ciclo</div></div>
+          <div class="card" style="padding:20px;text-align:center;"><div style="font-family:var(--serif);font-size:36px;color:var(--green);">5.040</div><div style="font-size:12px;color:var(--ink-light);">Permutações (7!)</div></div>
+        </div>
+        <div class="callout" style="margin-bottom:0;">
+          <p><strong>OSRM (OpenStreetMap):</strong> Roteamento de rua em tempo real com geometria curva das vias e fallback automático para Haversine se a rede falhar.</p>
+        </div>
       </div>
-      <div class="card" style="border-top:4px solid var(--green);">
-        <div style="font-size:36px;margin-bottom:12px;">🧬</div>
-        <h3>Bioinformática</h3>
-        <p>Sequenciamento de DNA e montagem de genomas utilizam algoritmos hamiltonianos para reconstruir sequências genéticas.</p>
-        <span class="badge b-green" style="margin-top:14px;">Genômica</span>
-      </div>
-      <div class="card" style="border-top:4px solid #7C3AED;">
-        <div style="font-size:36px;margin-bottom:12px;">💻</div>
-        <h3>Hardware</h3>
-        <p>Planejamento de trilhas de cobre em placas PCB — minimiza comprimento de fio e resistência elétrica nos circuitos.</p>
-        <span class="badge" style="background:#F5F3FF;color:#7C3AED;margin-top:14px;">PCB Design</span>
-      </div>
-    </div>
-    <div class="callout co-orange" style="margin-bottom:0;">
-      <p><strong>Complexidade:</strong> Para <em>n</em> pontos, a força bruta avalia <span style="font-family:var(--mono);color:var(--red);font-weight:700;">O(n!)</span> combinações. Para n=7 (nosso caso): apenas 5.040 — resolvido em milissegundos.</p>
     </div>
   </div>
   <div class="footer">
     <div class="secoes-barra" id="secoes-barra-s5">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Aplicações Reais — NP-Completo <div class="footer-dots" id="d5"></div></div>
-    <span class="slide-num">05 / 10</span>
+    <div class="footer-left">Modelagem — G = (V, E) <div class="footer-dots" id="d5"></div></div>
+    <span class="slide-num">05 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 6 — IDEIA DO PROJETO ══════ -->
+<!-- ══════ SLIDE 6 — RESULTADOS COMPARATIVOS ══════ -->
 <div class="slide" id="s6">
   <div class="sec-bar" style="background:var(--sec3);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Projeto</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">A ideia: HamilRoute</h2>
+  <div style="flex:1;display:flex;flex-direction:column;padding:64px 100px 80px;">
+    <div style="margin-bottom:28px;padding-bottom:14px;border-bottom:1.5px solid rgba(255,255,255,0.08);">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;">Seção 03 — Aplicação Prática</span>
+      <h2 style="font-family:var(--serif);font-size:46px;color:#F0EEE8;line-height:1.05;">Análise Comparativa dos 3 Algoritmos</h2>
     </div>
-    <div class="grid2" style="flex:1;align-items:start;gap:56px;">
-      <div>
-        <div class="callout co-orange" style="margin-bottom:28px;">
-          <p>Porto Ferreira é o <strong>maior polo ceramista do Brasil</strong> e tem 7 pontos turísticos relevantes. O problema: como visitar todos sem redundâncias, no menor percurso possível?</p>
-        </div>
-        <div class="card" style="margin-bottom:20px;">
-          <h3>O Problema Real</h3>
-          <p>Turistas percorrem a cidade de forma desorganizada — revisitam locais, cruzam caminhos e desperdiçam tempo. A rota típica percorre ~13,8 km reais em ~2h 46min (a pé) com 3 revisitas desnecessárias. Com a rota hamiltoniana otimizada: apenas ~8,4 km reais em ~1h 41min — <strong>zero revisitas</strong>.</p>
-        </div>
-        <div class="card" style="border-left:4px solid var(--accent);">
-          <h3>Nossa Solução</h3>
-          <p>Modelar os 7 pontos turísticos como um <strong>grafo hamiltoniano</strong> e encontrar o ciclo ótimo via busca recursiva. Resultado: ~8,4 km em ~1h 41min, <strong>zero revisitas</strong> — 39% mais eficiente.</p>
-          <span class="badge b-green" style="margin-top:14px;">39% mais eficiente</span>
-        </div>
+    <table style="margin-bottom:24px;width:100%;">
+      <thead>
+        <tr>
+          <th style="color:#94A3B8;">Algoritmo</th>
+          <th style="color:#FCA5A5;">Rota Gulosa</th>
+          <th style="color:#93C5FD;">Rota Hamiltoniana</th>
+          <th style="color:#C4B5FD;">Dijkstra (Ponto-a-Ponto)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Escopo da Rota</strong></td>
+          <td style="color:#FCA5A5;">Todos os pontos (aprox.)</td>
+          <td style="color:#93C5FD;font-weight:600;">Todos os pontos (ótimo)</td>
+          <td style="color:#C4B5FD;font-weight:600;">Origem ★ → Destino 🏁</td>
+        </tr>
+        <tr>
+          <td><strong>Distância Típica</strong></td>
+          <td style="color:#FCA5A5;font-family:var(--mono);">~23.6 km</td>
+          <td style="color:#93C5FD;font-family:var(--mono);font-weight:700;">~21.5 km (mínima)</td>
+          <td style="color:#C4B5FD;font-family:var(--mono);font-weight:700;">Menor caminho direto</td>
+        </tr>
+        <tr>
+          <td><strong>Complexidade</strong></td>
+          <td style="color:#FCA5A5;font-family:var(--mono);">O(n) linear</td>
+          <td style="color:#93C5FD;font-family:var(--mono);">O(n!) fatorial</td>
+          <td style="color:#C4B5FD;font-family:var(--mono);">O(n²) polinomial</td>
+        </tr>
+        <tr>
+          <td><strong>Garantia</strong></td>
+          <td style="color:#FCA5A5;">Nenhuma (pode travar)</td>
+          <td style="color:#93C5FD;">Ótimo global garantido</td>
+          <td style="color:#C4B5FD;">Menor caminho direto garantido</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#94A3B8;margin:-12px 0 18px;">* Valores de exemplo calculados ao vivo no simulador com rotas reais de rua (OSRM). A rota hamiltoniana é matematicamente garantida como ≤ que qualquer outra rota completa, enquanto Dijkstra garante o menor caminho ótimo direto entre Origem e Destino.</p>
+    <div style="display:flex;gap:16px;">
+      <div style="flex:1;padding:20px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
+        <div style="font-family:var(--serif);font-size:42px;color:#10B981;font-weight:bold;">0</div>
+        <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Revisitas na Rota Hamiltoniana</div>
       </div>
-      <div>
-        <div style="font-family:var(--mono);font-size:12px;color:var(--ink-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Os 7 vértices do grafo</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--accent-pale);border:1px solid rgba(232,93,4,.2);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">1</div>
-            <strong>Praça Central</strong>
-            <span style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-left:auto;">ponto de partida</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">2</div>
-            <strong>Igreja Matriz</strong>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">3</div>
-            <strong>Parque Estadual</strong>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">4</div>
-            <strong>Museu Histórico</strong>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">5</div>
-            <strong>Rio Mogi Guaçu</strong>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">6</div>
-            <strong>Centro Comercial</strong>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;flex-shrink:0;">7</div>
-            <strong>Lojas de Cerâmica</strong>
-            <span style="font-family:var(--mono);font-size:11px;color:var(--blue);margin-left:auto;">polo ceramista</span>
-          </div>
-        </div>
+      <div style="flex:1;padding:20px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
+        <div style="font-family:var(--serif);font-size:42px;color:#60A5FA;font-weight:bold;">5.040</div>
+        <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Permutações testadas em ms</div>
+      </div>
+      <div style="flex:1;padding:20px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
+        <div style="font-family:var(--serif);font-size:42px;color:#A78BFA;font-weight:bold;">O(n²)</div>
+        <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Complexidade rápida de Dijkstra</div>
       </div>
     </div>
   </div>
@@ -416,71 +410,80 @@
     <div class="secoes-barra" id="secoes-barra-s6">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">HamilRoute — Porto Ferreira SP <div class="footer-dots" id="d6"></div></div>
-    <span class="slide-num">06 / 10</span>
+    <div class="footer-left">Análise Comparativa <div class="footer-dots" id="d6"></div></div>
+    <span class="slide-num">06 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 7 — MODELAGEM ══════ -->
+<!-- ══════ SLIDE 7 — IMPLEMENTAÇÃO & CÓDIGO RESUMIDO ══════ -->
 <div class="slide" id="s7">
   <div class="sec-bar" style="background:var(--sec3);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Projeto</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Modelagem: G = (V, E)</h2>
-    </div>
-    <div class="grid2" style="flex:1;align-items:center;gap:56px;">
-      <div style="display:flex;flex-direction:column;align-items:center;">
-        <svg viewBox="0 0 500 460" width="460" xmlns="http://www.w3.org/2000/svg">
-          <line x1="250" y1="55"  x2="410" y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="250" y1="55"  x2="90"  y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="420" y1="155" x2="90"  y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="420" y1="155" x2="80"  y2="155" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="80"  y1="155" x2="410" y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="250" y1="230" x2="250" y2="55"  stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="250" y1="230" x2="410" y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="250" y1="230" x2="90"  y2="340" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="250" y1="55"  x2="420" y2="155" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="420" y1="155" x2="410" y2="340" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="410" y1="340" x2="250" y2="415" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="250" y1="415" x2="90"  y2="340" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="90"  y1="340" x2="80"  y2="155" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="80"  y1="155" x2="250" y2="230" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="250" y1="230" x2="250" y2="55"  stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="250" cy="55"  r="28" fill="#FFF4E6" stroke="#E85D04" stroke-width="3.5"/>
-          <circle cx="420" cy="155" r="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-          <circle cx="410" cy="340" r="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-          <circle cx="250" cy="415" r="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-          <circle cx="90"  cy="340" r="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-          <circle cx="80"  cy="155" r="25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-          <circle cx="250" cy="230" r="22" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
-          <text x="250" y="55"  font-size="11" fill="#E85D04" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">PC</text>
-          <text x="420" y="155" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">IM</text>
-          <text x="410" y="340" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">MH</text>
-          <text x="250" y="415" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">LC</text>
-          <text x="90"  y="340" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">CC</text>
-          <text x="80"  y="155" font-size="11" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">RM</text>
-          <text x="250" y="230" font-size="11" fill="#15803D" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-weight="bold">PE</text>
-        </svg>
-        <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-          <span class="badge b-orange" style="font-size:11px;">⬤ PC = Praça Central</span>
-          <span class="badge b-green"  style="font-size:11px;">⬤ PE = Parque Estadual</span>
-          <span class="badge b-blue"   style="font-size:11px;">— Ciclo Hamiltoniano</span>
-        </div>
-      </div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:40px 64px 56px;min-height:0;">
+    <div style="margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:flex-end;">
       <div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
-          <div class="card" style="padding:24px;text-align:center;"><div style="font-family:var(--serif);font-size:48px;color:var(--blue);">7</div><div style="font-size:13px;color:var(--ink-light);">Vértices</div></div>
-          <div class="card" style="padding:24px;text-align:center;"><div style="font-family:var(--serif);font-size:48px;color:var(--blue);">21</div><div style="font-size:13px;color:var(--ink-light);">Arestas em K₇</div></div>
-          <div class="card" style="padding:24px;text-align:center;"><div style="font-family:var(--serif);font-size:48px;color:var(--accent);">7</div><div style="font-size:13px;color:var(--ink-light);">Arestas no ciclo</div></div>
-          <div class="card" style="padding:24px;text-align:center;"><div style="font-family:var(--serif);font-size:40px;color:var(--green);">5040</div><div style="font-size:13px;color:var(--ink-light);">Combinações (7!)</div></div>
-        </div>
-        <div class="callout" style="margin-bottom:0;">
-          <p><strong>Mapeamento:</strong> cada ponto turístico → vértice. Cada via urbana entre dois locais → aresta do grafo.</p>
-        </div>
+        <span style="font-family:var(--mono);font-size:11px;color:#22C55E;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:4px;">Seção 03 — Aplicação Prática</span>
+        <h2 style="font-family:var(--serif);font-size:38px;color:#F0EEE8;line-height:1.05;">Implementação: Algoritmos em JS Puro</h2>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <span class="badge b-green">Sem Frameworks</span>
+        <span class="badge b-blue">Leaflet.js + OSRM</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0;">
+      <!-- Hamiltoniano -->
+      <div style="display:flex;flex-direction:column;min-height:0;">
+        <div style="font-family:var(--mono);font-size:11px;color:#60A5FA;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">① Ciclo Hamiltoniano (Backtracking + Poda)</div>
+        <pre style="flex:1;overflow:auto;background:#0D1117;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;font-family:var(--mono);font-size:11px;line-height:1.5;color:#E2E8F0;"><span style="color:#7C3AED;">function</span> <span style="color:#22C55E;">encontrarCicloHamiltoniano</span>(noInicial) {
+  <span style="color:#7C3AED;">let</span> melhorRota = <span style="color:#F87171;">null</span>, melhorDist = Infinity;
+  
+  <span style="color:#7C3AED;">function</span> <span style="color:#60A5FA;">busca</span>(u, visitados, rota, dist) {
+    <span style="color:#7C3AED;">if</span> (visitados.size === nos.length) {
+      <span style="color:#7C3AED;">if</span> (arestaExiste(u, noInicial)) {
+        <span style="color:#7C3AED;">const</span> total = dist + peso(u, noInicial);
+        <span style="color:#7C3AED;">if</span> (total < melhorDist) {
+          melhorDist = total; melhorRota = [...rota, noInicial];
+        }
+      }
+      <span style="color:#7C3AED;">return</span>;
+    }
+    <span style="color:#7C3AED;">for</span> (<span style="color:#7C3AED;">const</span> v <span style="color:#7C3AED;">of</span> ativos) {
+      <span style="color:#7C3AED;">if</span> (visitados.has(v) || !arestaExiste(u, v)) <span style="color:#7C3AED;">continue</span>;
+      <span style="color:#7C3AED;">if</span> (dist + peso(u, v) >= melhorDist) <span style="color:#7C3AED;">continue</span>; <span style="color:#6A9FB5;">// Poda</span>
+      
+      visitados.add(v); rota.push(v);
+      <span style="color:#60A5FA;">busca</span>(v, visitados, rota, dist + peso(u, v));
+      visitados.delete(v); rota.pop(); <span style="color:#6A9FB5;">// Backtrack</span>
+    }
+  }
+  <span style="color:#60A5FA;">busca</span>(noInicial, <span style="color:#7C3AED;">new</span> Set([noInicial]), [noInicial], <span style="color:#F59E0B;">0</span>);
+  <span style="color:#7C3AED;">return</span> { sucesso: melhorRota !== <span style="color:#F87171;">null</span>, rota: melhorRota };
+}</pre>
+      </div>
+
+      <!-- Dijkstra -->
+      <div style="display:flex;flex-direction:column;min-height:0;">
+        <div style="font-family:var(--mono);font-size:11px;color:#A78BFA;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">② Algoritmo de Dijkstra (Menor Caminho Ponto-a-Ponto)</div>
+        <pre style="flex:1;overflow:auto;background:#0D1117;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;font-family:var(--mono);font-size:11px;line-height:1.5;color:#E2E8F0;"><span style="color:#7C3AED;">function</span> <span style="color:#22C55E;">dijkstra</span>(origem, destino) {
+  <span style="color:#7C3AED;">let</span> dist = {}, prev = {}, unvisited = <span style="color:#7C3AED;">new</span> Set(ativos);
+  ativos.forEach(v => { dist[v] = Infinity; prev[v] = <span style="color:#F87171;">null</span>; });
+  dist[origem] = <span style="color:#F59E0B;">0</span>;
+
+  <span style="color:#7C3AED;">while</span> (unvisited.size > <span style="color:#F59E0B;">0</span>) {
+    <span style="color:#7C3AED;">let</span> u = noComMenorDist(unvisited, dist);
+    <span style="color:#7C3AED;">if</span> (u === <span style="color:#F87171;">null</span> || u === destino) <span style="color:#7C3AED;">break</span>;
+    unvisited.delete(u);
+
+    <span style="color:#7C3AED;">for</span> (<span style="color:#7C3AED;">const</span> v <span style="color:#7C3AED;">of</span> vizinhos(u)) {
+      <span style="color:#7C3AED;">const</span> alt = dist[u] + peso(u, v);
+      <span style="color:#7C3AED;">if</span> (alt < dist[v]) { dist[v] = alt; prev[v] = u; } <span style="color:#6A9FB5;">// Relaxamento</span>
+    }
+  }
+  <span style="color:#7C3AED;">return</span> reconstruirCaminho(prev, origem, destino);
+}</pre>
       </div>
     </div>
   </div>
@@ -488,122 +491,153 @@
     <div class="secoes-barra" id="secoes-barra-s7">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Modelagem — G = (V, E) <div class="footer-dots" id="d7"></div></div>
-    <span class="slide-num">07 / 10</span>
+    <div class="footer-left">Implementação — JS & Leaflet.js <div class="footer-dots" id="d7"></div></div>
+    <span class="slide-num">07 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 8 — COMO IMPLEMENTAMOS ══════ -->
+<!-- ══════ SLIDE 8 — EQUIPE ══════ -->
 <div class="slide" id="s8">
-  <div class="sec-bar" style="background:var(--sec3);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid var(--border);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Projeto</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:var(--ink);line-height:1.05;">Como implementamos?</h2>
+  <div class="sec-bar" style="background:var(--sec4);"></div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:64px 100px 80px;">
+    <div style="margin-bottom:40px;">
+      <span style="font-family:var(--mono);font-size:13px;color:#E85D04;letter-spacing:3px;text-transform:uppercase;">Seção 04 — Equipe</span>
+      <h2 style="font-family:var(--serif);font-size:56px;color:#F0EEE8;margin-top:8px;">Quem somos</h2>
     </div>
-    <div class="grid2" style="flex:1;align-items:start;gap:40px;">
-      <pre><span class="cm">// Algoritmo hamiltoniano — JavaScript puro</span>
-<span class="kw">function</span> <span class="fn">cicloHamiltoniano</span>(grafo, vAtual, visitados, rota) {
-
-  <span class="cm">// Caso base: todos visitados?</span>
-  <span class="kw">if</span> (visitados.size === grafo.vertices.length) {
-    <span class="kw">if</span> (grafo.temAresta(vAtual, rota[0])) {
-      <span class="kw">return</span> <span class="ok">true</span>  <span class="cm">// ✓ ciclo fechado!</span>
-    }
-    <span class="kw">return</span> <span class="ok">false</span>
-  }
-
-  <span class="cm">// Explora cada vizinho não visitado</span>
-  <span class="kw">for</span> (vizinho <span class="kw">of</span> grafo.vizinhos(vAtual)) {
-    <span class="kw">if</span> (!visitados.has(vizinho)) {
-      visitados.add(vizinho)
-      rota.push(vizinho)
-
-      <span class="kw">if</span> (<span class="fn">cicloHamiltoniano</span>(grafo, vizinho, visitados, rota))
-        <span class="kw">return</span> <span class="ok">true</span>
-
-      <span class="cm">// ← desfaz a escolha e tenta o próximo</span>
-      visitados.delete(vizinho)
-      rota.pop()
-    }
-  }
-  <span class="kw">return</span> <span class="ok">false</span>
-}</pre>
-      <div style="display:flex;flex-direction:column;gap:18px;">
-        <div class="callout co-orange" style="margin-bottom:0;">
-          <p><strong>Stack:</strong> HTML · CSS · JavaScript puro + <strong>Leaflet.js</strong> para mapa real. O algoritmo roda inteiramente no navegador, sem servidor — encontra o ciclo hamiltoniano em milissegundos.</p>
-        </div>
-        <div class="card">
-          <h3 style="font-size:13px;font-weight:600;color:#0F172A;margin-bottom:8px;">Como o algoritmo funciona</h3>
-          <p style="font-size:12px;color:#64748B;line-height:1.6;">Parte do nó inicial, visita cada vizinho não visitado recursivamente. Ao encontrar todos os 7 vértices com aresta de retorno à origem — o ciclo está completo. Caso contrário, desfaz a escolha e tenta o próximo candidato.</p>
-        </div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;">
-          <span class="badge b-blue">O(n!) força bruta</span>
-          <span class="badge b-orange">n=7 → 5.040 caminhos</span>
-          <span class="badge b-green">ms de execução</span>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
-          <span class="badge b-blue">Mapa real Leaflet.js</span>
-          <span class="badge b-orange">Busca recursiva O(n!)</span>
-          <span class="badge b-green">Remoção de arestas</span>
-          <span class="badge b-white">4 modos de transporte</span>
-          <span class="badge b-white">Ponto de partida livre</span>
-        </div>
+    <div style="display:flex;gap:32px;flex:1;align-items:stretch;">
+      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#1D4ED8,#E85D04);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-family:var(--serif);font-size:38px;color:white;">MB</div>
+        <h3 style="font-family:var(--serif);font-size:26px;color:#F0EEE8;margin-bottom:4px;">Matheus Bezerra</h3>
+        <span style="font-family:var(--mono);font-size:12px;color:#E85D04;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:block;">Desenvolvedor Fullstack</span>
+        <p style="font-size:13px;color:#64748B;line-height:1.6;">Estudante do 3º semestre de DSM, idealizador do HamilRoute e algoritmos de otimização.</p>
       </div>
+      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#15803D,#1D4ED8);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-family:var(--serif);font-size:38px;color:white;">LG</div>
+        <h3 style="font-family:var(--serif);font-size:26px;color:#F0EEE8;margin-bottom:4px;">Lucas Galvão</h3>
+        <span style="font-family:var(--mono);font-size:12px;color:#22C55E;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:block;">Desenvolvedor Frontend</span>
+        <p style="font-size:13px;color:#64748B;line-height:1.6;">Estudante de DSM, responsável pela interface, slides e visualização do mapa Leaflet.</p>
+      </div>
+      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#DB2777);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-family:var(--serif);font-size:38px;color:white;">A</div>
+        <h3 style="font-family:var(--serif);font-size:26px;color:#F0EEE8;margin-bottom:4px;">André</h3>
+        <span style="font-family:var(--mono);font-size:12px;color:#A78BFA;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:block;">Integrante</span>
+        <p style="font-size:13px;color:#64748B;line-height:1.6;">[preencher: semestre, função no projeto e área de interesse]</p>
+      </div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:16px;align-items:center;justify-content:center;">
+      <span class="badge b-white">Matemática Discreta</span>
+      <span class="badge b-white">DSM · 3º Semestre · 2025</span>
+      <span class="badge b-white">FATEC Porto Ferreira</span>
     </div>
   </div>
   <div class="footer">
     <div class="secoes-barra" id="secoes-barra-s8">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Implementação — JavaScript puro <div class="footer-dots" id="d8"></div></div>
-    <span class="slide-num">08 / 10</span>
+    <div class="footer-left">Equipe HamilRoute <div class="footer-dots" id="d8"></div></div>
+    <span class="slide-num">08 / 09</span>
   </div>
 </div>
 
-<!-- ══════ SLIDE 9 — RESULTADO ══════ -->
+<!-- ══════ SLIDE 9 — DEMO AO VIVO ══════ -->
 <div class="slide" id="s9">
-  <div class="sec-bar" style="background:var(--sec3);"></div>
-  <div style="flex:1;display:flex;flex-direction:column;padding:64px 120px 80px;">
-    <div style="margin-bottom:36px;padding-bottom:18px;border-bottom:1.5px solid rgba(255,255,255,0.08);">
-      <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px;">Seção 03 — Projeto</span>
-      <h2 style="font-family:var(--serif);font-size:50px;color:#F0EEE8;line-height:1.05;">Resultado: Rota Comum vs. Hamiltoniana</h2>
+  <div class="sec-bar" style="background:var(--sec4);"></div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:48px 80px 72px;">
+    <div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <span style="font-family:var(--mono);font-size:11px;color:#22C55E;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;">Seção 04 — Demo ao vivo</span>
+        <h2 style="font-family:var(--serif);font-size:44px;color:#F0EEE8;line-height:1.05;">Simulador: Ciclo Hamiltoniano — K₇</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <span style="font-family:var(--mono);font-size:11px;color:#4ADE80;">|V| = 7 &nbsp;·&nbsp; |E| = 21 &nbsp;·&nbsp; K₇ completo</span>
+        <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;">Algoritmo: Busca recursiva O(n!)</span>
+      </div>
     </div>
-    <table style="margin-bottom:28px;">
-      <thead>
-        <tr>
-          <th style="color:#94A3B8;">Métrica</th>
-          <th style="color:#FCA5A5; text-shadow: 0 0 8px rgba(239,68,68,0.2);">Rota Comum</th>
-          <th style="color:#93C5FD; text-shadow: 0 0 8px rgba(59,130,246,0.2);">Rota Hamiltoniana</th>
-          <th style="color:#34D399; text-shadow: 0 0 8px rgba(52,211,153,0.2);">Ganho</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Distância Total</strong></td><td style="color:#FCA5A5;font-family:var(--mono);font-weight:700;">~13,8 km</td><td style="color:#93C5FD;font-family:var(--mono);font-weight:700;">~8,4 km</td><td><span class="badge b-green" style="background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important;">− 5,4 km</span></td></tr>
-        <tr><td><strong>Tempo a pé</strong></td><td style="color:#FCA5A5;font-family:var(--mono);font-weight:700;">~2h 46min</td><td style="color:#93C5FD;font-family:var(--mono);font-weight:700;">~1h 41min</td><td><span class="badge b-green" style="background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important;">− 1h 05min</span></td></tr>
-        <tr><td><strong>Tempo de carro</strong></td><td style="color:#FCA5A5;font-family:var(--mono);font-weight:700;">~27min</td><td style="color:#93C5FD;font-family:var(--mono);font-weight:700;">~17min</td><td><span class="badge b-green" style="background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important;">− 10min</span></td></tr>
-        <tr><td><strong>Locais Revisitados</strong></td><td style="color:#FCA5A5;font-family:var(--mono);font-weight:700;">3 revisitas</td><td style="color:#93C5FD;font-family:var(--mono);font-weight:700;">0 revisitas</td><td><span class="badge b-green" style="background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important;">100% único</span></td></tr>
-        <tr><td><strong>Experiência</strong></td><td style="color:#FCA5A5;">Fragmentada e confusa</td><td style="color:#93C5FD;font-weight:600;">Contínua e linear</td><td><span class="badge b-green" style="background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important;">↑ Qualidade</span></td></tr>
-      </tbody>
-    </table>
-    <div style="display:flex;gap:16px;">
-      <div style="flex:1;padding:28px 24px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(16,185,129,0.3)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='translateY(0)';">
-        <div style="font-family:var(--serif);font-size:64px;color:#10B981;line-height:1;font-weight:bold;text-shadow:0 0 15px rgba(16,185,129,0.25);">39%</div>
-        <div style="font-size:14px;color:#94A3B8;margin-top:8px;font-family:var(--sans);font-weight:500;">menos quilômetros reais</div>
+
+    <div style="display:flex;gap:40px;flex:1;align-items:stretch;min-height:0;">
+      <div style="flex:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,23,33,0.3);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;position:relative;">
+        <div style="position:absolute;top:14px;left:18px;font-family:var(--mono);font-size:11px;color:#64748B;">G = (V, E) &nbsp;·&nbsp; Grafo Completo K₇</div>
+        <svg id="demo-graph" viewBox="0 0 560 460" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;max-height:400px;">
+          <g class="graph-edge-bg">
+            <line x1="280" y1="80"  x2="430" y2="160"/><line x1="280" y1="80"  x2="480" y2="310"/>
+            <line x1="280" y1="80"  x2="350" y2="420"/><line x1="280" y1="80"  x2="210" y2="420"/>
+            <line x1="280" y1="80"  x2="80"  y2="310"/><line x1="280" y1="80"  x2="130" y2="160"/>
+            <line x1="430" y1="160" x2="480" y2="310"/><line x1="430" y1="160" x2="350" y2="420"/>
+            <line x1="430" y1="160" x2="210" y2="420"/><line x1="430" y1="160" x2="80"  y2="310"/>
+            <line x1="430" y1="160" x2="130" y2="160"/><line x1="480" y1="310" x2="350" y2="420"/>
+            <line x1="480" y1="310" x2="210" y2="420"/><line x1="480" y1="310" x2="80"  y2="310"/>
+            <line x1="480" y1="310" x2="130" y2="160"/><line x1="350" y1="420" x2="210" y2="420"/>
+            <line x1="350" y1="420" x2="80"  y2="310"/><line x1="350" y1="420" x2="130" y2="160"/>
+            <line x1="210" y1="420" x2="80"  y2="310"/><line x1="210" y1="420" x2="130" y2="160"/>
+            <line x1="80"  y1="310" x2="130" y2="160"/>
+          </g>
+          <g id="ham-edges"></g>
+          <circle class="graph-node start" id="n-PC" cx="280" cy="80"  r="32"/>
+          <circle class="graph-node" id="n-IM" cx="430" cy="160" r="26"/>
+          <circle class="graph-node" id="n-LC" cx="480" cy="310" r="26"/>
+          <circle class="graph-node" id="n-CC" cx="350" cy="420" r="26"/>
+          <circle class="graph-node" id="n-RM" cx="210" cy="420" r="26"/>
+          <circle class="graph-node" id="n-PE" cx="80"  cy="310" r="26"/>
+          <circle class="graph-node" id="n-MH" cx="130" cy="160" r="26"/>
+          <g class="node-label">
+            <text x="280" y="80">v₁</text><text x="430" y="160">v₂</text>
+            <text x="480" y="310">v₃</text><text x="350" y="420">v₄</text>
+            <text x="210" y="420">v₅</text><text x="80"  y="310">v₆</text>
+            <text x="130" y="160">v₇</text>
+          </g>
+          <g class="node-label-name">
+            <text x="280" y="42">Praça Central</text><text x="496" y="152">Igreja Matriz</text>
+            <text x="530" y="318">Lojas Cerâmica</text><text x="376" y="455">C. Comercial</text>
+            <text x="184" y="455">Rio Mogi</text><text x="30"  y="318">Parque Est.</text>
+            <text x="64"  y="152">Museu Hist.</text>
+          </g>
+        </svg>
+
+        <div style="display:flex;gap:12px;margin-top:16px;">
+          <button id="btn-play" onclick="iniciarDemo()"
+            style="padding:11px 28px;background:#10B981;color:#fff;border:none;border-radius:8px;font-family:var(--mono);font-size:13px;font-weight:700;cursor:pointer;">
+            ▶ Iniciar Demo
+          </button>
+          <button onclick="resetDemo()"
+            style="padding:11px 22px;background:rgba(255,255,255,0.02);color:#94A3B8;border:1px solid rgba(255,255,255,0.08);border-radius:8px;font-family:var(--mono);font-size:13px;cursor:pointer;">
+            ↺ Reiniciar
+          </button>
+        </div>
       </div>
-      <div style="flex:1;padding:28px 24px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(59,130,246,0.3)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='translateY(0)';">
-        <div style="font-family:var(--serif);font-size:64px;color:#60A5FA;line-height:1;font-weight:bold;text-shadow:0 0 15px rgba(96,165,250,0.25);">39%</div>
-        <div style="font-size:14px;color:#94A3B8;margin-top:8px;font-family:var(--sans);font-weight:500;">menos tempo de percurso</div>
-      </div>
-      <div style="flex:1;padding:28px 24px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(249,115,22,0.3)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'; this.style.transform='translateY(0)';">
-        <div style="font-family:var(--serif);font-size:64px;color:#FB923C;line-height:1;font-weight:bold;text-shadow:0 0 15px rgba(251,146,60,0.25);">0</div>
-        <div style="font-size:14px;color:#94A3B8;margin-top:8px;font-family:var(--sans);font-weight:500;">revisitas e redundâncias</div>
+
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:var(--mono);font-size:11px;color:#10B981;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;font-weight:600;">
+          Ciclo C = v₁→v₂→v₇→v₄→v₃→v₆→v₅→v₁
+        </div>
+        <div class="step-item" id="step-0"><div class="step-num">1</div><div class="step-text">v₁→v₂ &nbsp; Praça Central → Igreja Matriz</div><div class="step-dist">0,6 km</div></div>
+        <div class="step-item" id="step-1"><div class="step-num">2</div><div class="step-text">v₂→v₇ &nbsp; Igreja Matriz → Museu Histórico</div><div class="step-dist">0,8 km</div></div>
+        <div class="step-item" id="step-2"><div class="step-num">3</div><div class="step-text">v₇→v₄ &nbsp; Museu Histórico → Centro Comercial</div><div class="step-dist">1,2 km</div></div>
+        <div class="step-item" id="step-3"><div class="step-num">4</div><div class="step-text">v₄→v₃ &nbsp; Centro Comercial → Lojas Cerâmica</div><div class="step-dist">2,0 km</div></div>
+        <div class="step-item" id="step-4"><div class="step-num">5</div><div class="step-text">v₃→v₆ &nbsp; Lojas Cerâmica → Parque Estadual</div><div class="step-dist">2,3 km</div></div>
+        <div class="step-item" id="step-5"><div class="step-num">6</div><div class="step-text">v₆→v₅ &nbsp; Parque Estadual → Rio Mogi Guaçu</div><div class="step-dist">1,0 km</div></div>
+        <div class="step-item" id="step-6"><div class="step-num">7</div><div class="step-text">v₅→v₁ &nbsp; Rio Mogi Guaçu → Praça Central</div><div class="step-dist">1,6 km</div></div>
+
+        <div style="border-top:1px solid rgba(255,255,255,.07);margin-top:12px;padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:#94A3B8;font-family:var(--mono);">Total percorrido:</span>
+            <span id="total-km" style="font-family:var(--mono);font-size:20px;color:#10B981;font-weight:700;">0,0 km</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <span style="font-size:12px;color:#94A3B8;font-family:var(--mono);">Status:</span>
+            <span id="demo-status" style="font-family:var(--mono);font-size:13px;color:#94A3B8;">aguardando...</span>
+          </div>
+          <div id="result-badge" style="display:none;margin-top:6px;">
+            <span class="badge" style="font-size:12px;padding:8px 14px;width:100%;justify-content:center;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#34D399;">
+              ✓ Ciclo Hamiltoniano — cada vértice visitado 1×
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -611,427 +645,11 @@
     <div class="secoes-barra" id="secoes-barra-s9">
       <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
       <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
+      <button class="secao-btn" data-sec="3" onclick="irPara(4)">Aplicação</button>
+      <button class="secao-btn" data-sec="4" onclick="irPara(9)">Demo</button>
     </div>
-    <div class="footer-left">Análise Comparativa <div class="footer-dots" id="d9"></div></div>
-    <span class="slide-num">09 / 10</span>
-  </div>
-</div>
-
-<!-- ══════ SLIDE 10 — CÓDIGO DO GRAFO HAMILTONIANO ══════ -->
-<div class="slide" id="s10">
-  <div class="sec-bar" style="background:var(--sec4);"></div>
-
-  <div style="flex:1;display:flex;flex-direction:column;padding:40px 64px 56px;min-height:0;">
-
-    <!-- Cabeçalho -->
-    <div style="margin-bottom:22px;padding-bottom:16px;border-bottom:1.5px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:flex-end;flex-shrink:0;">
-      <div>
-        <span style="font-family:var(--mono);font-size:11px;color:#22C55E;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;">Seção 04 — Implementação</span>
-        <h2 style="font-family:var(--serif);font-size:42px;color:#F0EEE8;line-height:1.05;">Código: Grafo Hamiltoniano em JavaScript</h2>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-        <span class="badge b-green">JavaScript puro</span>
-        <span class="badge b-blue">Busca recursiva O(n!)</span>
-        <span class="badge b-white">K₇ · 7 vértices · 21 arestas</span>
-      </div>
-    </div>
-
-    <!-- 3 colunas de código -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;min-height:0;">
-
-      <!-- COLUNA 1: Estrutura de dados -->
-      <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
-        <div style="font-family:var(--mono);font-size:11px;color:#4ADE80;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;">① Estrutura de Dados</div>
-        <pre style="flex:1;overflow:auto;background:#0D1117;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#E2E8F0;"><span style="color:#6A9FB5;">// Vértices do grafo G = (V, E)</span>
-<span style="color:#7C3AED;">const</span> <span style="color:#22C55E;">nos</span> = [
-  { id: <span style="color:#F59E0B;">0</span>, rotulo: <span style="color:#F87171;">"v₁"</span>,
-    nome: <span style="color:#F87171;">"Praça Central"</span>,
-    lat: <span style="color:#F59E0B;">-21.8520</span>, lng: <span style="color:#F59E0B;">-47.4770</span> },
-  { id: <span style="color:#F59E0B;">1</span>, rotulo: <span style="color:#F87171;">"v₂"</span>,
-    nome: <span style="color:#F87171;">"Igreja Matriz"</span>,
-    lat: <span style="color:#F59E0B;">-21.8508</span>, lng: <span style="color:#F59E0B;">-47.4758</span> },
-  <span style="color:#6A9FB5;">// ... v₃ até v₇</span>
-];
-
-<span style="color:#6A9FB5;">// Matriz de distâncias W[i][j] em km</span>
-<span style="color:#7C3AED;">const</span> <span style="color:#22C55E;">W</span> = [
-  [<span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">0.2</span>, <span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0.5</span>, <span style="color:#F59E0B;">0.8</span>, <span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">1.5</span>],
-  [<span style="color:#F59E0B;">0.2</span>, <span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">1.5</span>],
-  [<span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">1.9</span>],
-  [<span style="color:#F59E0B;">0.5</span>, <span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">0.6</span>, <span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">1.0</span>, <span style="color:#F59E0B;">0.3</span>, <span style="color:#F59E0B;">1.1</span>],
-  [<span style="color:#F59E0B;">0.8</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">1.0</span>, <span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">1.9</span>],
-  [<span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">0.4</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">0.3</span>, <span style="color:#F59E0B;">0.9</span>, <span style="color:#F59E0B;">0</span>,   <span style="color:#F59E0B;">1.2</span>],
-  [<span style="color:#F59E0B;">1.5</span>, <span style="color:#F59E0B;">1.5</span>, <span style="color:#F59E0B;">1.9</span>, <span style="color:#F59E0B;">1.1</span>, <span style="color:#F59E0B;">1.9</span>, <span style="color:#F59E0B;">1.2</span>, <span style="color:#F59E0B;">0</span>  ]
-]; <span style="color:#6A9FB5;">// K₇: grafo completo</span></pre>
-      </div>
-
-      <!-- COLUNA 2: Algoritmo Hamiltoniano -->
-      <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
-        <div style="font-family:var(--mono);font-size:11px;color:#60A5FA;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;">② Algoritmo Hamiltoniano</div>
-        <pre style="flex:1;overflow:auto;background:#0D1117;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#E2E8F0;"><span style="color:#7C3AED;">function</span> <span style="color:#22C55E;">encontrarCicloHamiltoniano</span>(noInicial) {
-  <span style="color:#7C3AED;">let</span> rota      = [noInicial];
-  <span style="color:#7C3AED;">let</span> visitados = <span style="color:#7C3AED;">new</span> Set([noInicial]);
-  <span style="color:#7C3AED;">let</span> passos    = []; <span style="color:#6A9FB5;">// log para animação</span>
-
-  <span style="color:#7C3AED;">function</span> <span style="color:#60A5FA;">backtrack</span>(u) {
-
-    <span style="color:#6A9FB5;">// Caso base: todos os vértices visitados?</span>
-    <span style="color:#7C3AED;">if</span> (visitados.size === nos.length) {
-      <span style="color:#7C3AED;">if</span> (arestaExiste(u, noInicial)) {
-        rota.push(noInicial); <span style="color:#6A9FB5;">// fecha o ciclo</span>
-        passos.push({ tipo: <span style="color:#F87171;">'sucesso'</span>, rota: [...rota] });
-        <span style="color:#7C3AED;">return true</span>;
-      }
-      <span style="color:#7C3AED;">return false</span>;
-    }
-
-    <span style="color:#6A9FB5;">// Explora cada vizinho não visitado</span>
-    <span style="color:#7C3AED;">for</span> (<span style="color:#7C3AED;">let</span> v = <span style="color:#F59E0B;">0</span>; v &lt; nos.length; v++) {
-      <span style="color:#7C3AED;">if</span> (visitados.has(v)) <span style="color:#7C3AED;">continue</span>;
-      <span style="color:#7C3AED;">if</span> (!arestaExiste(u, v)) <span style="color:#7C3AED;">continue</span>;
-
-      visitados.add(v);
-      rota.push(v);
-      passos.push({ tipo: <span style="color:#F87171;">'avanco'</span>, u, v, rota: [...rota] });
-
-      <span style="color:#7C3AED;">if</span> (<span style="color:#60A5FA;">backtrack</span>(v)) <span style="color:#7C3AED;">return true</span>;
-
-      <span style="color:#6A9FB5;">// ← desfaz escolha e tenta o próximo</span>
-      rota.pop();
-      visitados.delete(v);
-      passos.push({ tipo: <span style="color:#F87171;">'retrocesso'</span>, u: v, v: u });
-    }
-    <span style="color:#7C3AED;">return false</span>;
-  }
-
-  <span style="color:#7C3AED;">const</span> sucesso = <span style="color:#60A5FA;">backtrack</span>(noInicial);
-  <span style="color:#7C3AED;">return</span> { sucesso, passos };
-}</pre>
-      </div>
-
-      <!-- COLUNA 3: Animação no mapa -->
-      <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
-        <div style="font-family:var(--mono);font-size:11px;color:#FB923C;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;">③ Animação no Mapa (Leaflet)</div>
-        <pre style="flex:1;overflow:auto;background:#0D1117;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#E2E8F0;"><span style="color:#7C3AED;">function</span> <span style="color:#22C55E;">animarCaminho</span>(rota, cor) {
-  <span style="color:#7C3AED;">let</span> i = <span style="color:#F59E0B;">0</span>;
-  layerAtivas.clearLayers();
-
-  <span style="color:#6A9FB5;">// Esmaece todas as arestas de fundo</span>
-  Object.values(polylineInativas)
-    .forEach(p => p.setStyle({ opacity: <span style="color:#F59E0B;">0.05</span> }));
-
-  <span style="color:#7C3AED;">const</span> timer = setInterval(() => {
-    <span style="color:#7C3AED;">if</span> (i >= rota.length - <span style="color:#F59E0B;">1</span>) {
-      clearInterval(timer);
-      <span style="color:#6A9FB5;">// Restaura arestas de fundo</span>
-      Object.values(polylineInativas)
-        .forEach(p => p.setStyle({ opacity: <span style="color:#F59E0B;">0.2</span> }));
-      <span style="color:#7C3AED;">return</span>;
-    }
-
-    <span style="color:#7C3AED;">const</span> u = rota[i], v = rota[i + <span style="color:#F59E0B;">1</span>];
-
-    <span style="color:#6A9FB5;">// Desenha aresta animada sobre o mapa real</span>
-    <span style="color:#7C3AED;">const</span> poly = L.polyline([
-      [nos[u].lat, nos[u].lng],
-      [nos[v].lat, nos[v].lng]
-    ], { color: cor, weight: <span style="color:#F59E0B;">4</span>, opacity: <span style="color:#F59E0B;">1</span> });
-
-    layerAtivas.addLayer(poly);
-
-    <span style="color:#6A9FB5;">// Atualiza distância acumulada</span>
-    distancia += W[u][v];
-    atualizarMétricas(distancia);
-
-    i++;
-  }, <span style="color:#F59E0B;">600</span>); <span style="color:#6A9FB5;">// ms por passo</span>
-}
-
-<span style="color:#6A9FB5;">// Iniciar rota hamiltoniana otimizada:</span>
-<span style="color:#7C3AED;">const</span> { sucesso, passos } =
-  encontrarCicloHamiltoniano(noPartida);
-
-<span style="color:#7C3AED;">if</span> (sucesso) {
-  <span style="color:#7C3AED;">const</span> ciclo =
-    passos[passos.length - <span style="color:#F59E0B;">1</span>].rota;
-  <span style="color:#22C55E;">animarCaminho</span>(ciclo, <span style="color:#F87171;">"#2563EB"</span>);
-}</pre>
-      </div>
-
-    </div>
-
-    <!-- Rodapé informativo -->
-    <div style="margin-top:14px;padding:10px 16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.12);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
-      <p style="font-family:var(--mono);font-size:11px;color:#4ADE80;margin:0;">
-        O código completo está em <strong>simulador_hamiltoniano.html</strong> — ~1100 linhas, sem frameworks, JavaScript puro + Leaflet.js para o mapa
-      </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-        <span class="badge b-white">arestaExiste() verifica arestasRemovidas</span>
-        <span class="badge b-white">L.polyline() = aresta sobre mapa real</span>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="footer" style="background:rgba(13,17,23,0.95);border-top-color:rgba(255,255,255,0.06);">
-    <div class="secoes-barra" id="secoes-barra-s10">
-      <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
-      <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
-    </div>
-    <div class="footer-left" style="color:#374151;">
-      Implementação — JavaScript puro
-      <div class="footer-dots" id="d10"></div>
-    </div>
-    <span class="slide-num" style="color:#94A3B8;">10 / 11</span>
-  </div>
-</div>
-
-<!-- ══════ SLIDE 11 — DEMO / AMOSTRA ══════ -->
-<div class="slide" id="s11">
-  <div class="sec-bar" style="background:var(--sec4);"></div>
-
-  <div style="flex:1;display:flex;flex-direction:column;padding:48px 80px 72px;">
-
-    <!-- Cabeçalho -->
-    <div style="margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;">
-      <div>
-        <span style="font-family:var(--mono);font-size:11px;color:#22C55E;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px;">Seção 04 — Demo ao vivo</span>
-        <h2 style="font-family:var(--serif);font-size:46px;color:#F0EEE8;line-height:1.05;">Simulador: Ciclo Hamiltoniano — K₇</h2>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-        <span style="font-family:var(--mono);font-size:11px;color:#4ADE80;">|V| = 7 &nbsp;·&nbsp; |E| = 21 &nbsp;·&nbsp; K₇ completo</span>
-        <span style="font-family:var(--mono);font-size:11px;color:#94A3B8;">Algoritmo: Busca recursiva O(n!)</span>
-      </div>
-    </div>
-
-    <!-- Corpo principal: grafo (esquerda) + painel (direita) -->
-    <div style="display:flex;gap:40px;flex:1;align-items:stretch;min-height:0;">
-
-      <!-- GRAFO K₇ COMPLETO -->
-      <div style="flex:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,23,33,0.3);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;position:relative;box-shadow:0 4px 30px rgba(0,0,0,0.2);backdrop-filter:blur(5px);">
-
-        <!-- Label do grafo -->
-        <div style="position:absolute;top:14px;left:18px;font-family:var(--mono);font-size:11px;color:#64748B;letter-spacing:1px;">G = (V, E) &nbsp;·&nbsp; Grafo Completo K₇</div>
-
-        <svg id="demo-graph" viewBox="0 0 560 460" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;max-height:400px;">
-
-          <!-- Arestas inativas (fundo) — todas as 21 arestas do K₇ -->
-          <g class="graph-edge-bg">
-            <!-- v1-PC com todos -->
-            <line x1="280" y1="80"  x2="430" y2="160"/>  <!-- PC-IM -->
-            <line x1="280" y1="80"  x2="480" y2="310"/>  <!-- PC-LC -->
-            <line x1="280" y1="80"  x2="350" y2="420"/>  <!-- PC-CC -->
-            <line x1="280" y1="80"  x2="210" y2="420"/>  <!-- PC-RM -->
-            <line x1="280" y1="80"  x2="80"  y2="310"/>  <!-- PC-PE -->
-            <line x1="280" y1="80"  x2="130" y2="160"/>  <!-- PC-MH -->
-            <!-- v2-IM com restantes -->
-            <line x1="430" y1="160" x2="480" y2="310"/>  <!-- IM-LC -->
-            <line x1="430" y1="160" x2="350" y2="420"/>  <!-- IM-CC -->
-            <line x1="430" y1="160" x2="210" y2="420"/>  <!-- IM-RM -->
-            <line x1="430" y1="160" x2="80"  y2="310"/>  <!-- IM-PE -->
-            <line x1="430" y1="160" x2="130" y2="160"/>  <!-- IM-MH -->
-            <!-- v3-LC com restantes -->
-            <line x1="480" y1="310" x2="350" y2="420"/>  <!-- LC-CC -->
-            <line x1="480" y1="310" x2="210" y2="420"/>  <!-- LC-RM -->
-            <line x1="480" y1="310" x2="80"  y2="310"/>  <!-- LC-PE -->
-            <line x1="480" y1="310" x2="130" y2="160"/>  <!-- LC-MH -->
-            <!-- v4-CC com restantes -->
-            <line x1="350" y1="420" x2="210" y2="420"/>  <!-- CC-RM -->
-            <line x1="350" y1="420" x2="80"  y2="310"/>  <!-- CC-PE -->
-            <line x1="350" y1="420" x2="130" y2="160"/>  <!-- CC-MH -->
-            <!-- v5-RM com restantes -->
-            <line x1="210" y1="420" x2="80"  y2="310"/>  <!-- RM-PE -->
-            <line x1="210" y1="420" x2="130" y2="160"/>  <!-- RM-MH -->
-            <!-- v6-PE com restante -->
-            <line x1="80"  y1="310" x2="130" y2="160"/>  <!-- PE-MH -->
-          </g>
-
-          <!-- Arestas hamiltonianas animadas — injetadas por JS -->
-          <g id="ham-edges"></g>
-
-          <!-- v1 — Praça Central (partida, destaque especial) -->
-          <circle class="graph-node start" id="n-PC" cx="280" cy="80"  r="32"/>
-          <!-- v2 — Igreja Matriz -->
-          <circle class="graph-node" id="n-IM" cx="430" cy="160" r="26"/>
-          <!-- v3 — Lojas de Cerâmica -->
-          <circle class="graph-node" id="n-LC" cx="480" cy="310" r="26"/>
-          <!-- v4 — Centro Comercial -->
-          <circle class="graph-node" id="n-CC" cx="350" cy="420" r="26"/>
-          <!-- v5 — Rio Mogi Guaçu -->
-          <circle class="graph-node" id="n-RM" cx="210" cy="420" r="26"/>
-          <!-- v6 — Parque Estadual -->
-          <circle class="graph-node" id="n-PE" cx="80"  cy="310" r="26"/>
-          <!-- v7 — Museu Histórico -->
-          <circle class="graph-node" id="n-MH" cx="130" cy="160" r="26"/>
-
-          <!-- Rótulos matemáticos dentro dos nós -->
-          <g class="node-label">
-            <text x="280" y="80">v₁</text>
-            <text x="430" y="160">v₂</text>
-            <text x="480" y="310">v₃</text>
-            <text x="350" y="420">v₄</text>
-            <text x="210" y="420">v₅</text>
-            <text x="80"  y="310">v₆</text>
-            <text x="130" y="160">v₇</text>
-          </g>
-
-          <!-- Nomes geográficos fora dos nós -->
-          <g class="node-label-name">
-            <text x="280" y="42">Praça Central</text>
-            <text x="496" y="152">Igreja Matriz</text>
-            <text x="530" y="318">Lojas Cerâmica</text>
-            <text x="376" y="455">C. Comercial</text>
-            <text x="184" y="455">Rio Mogi</text>
-            <text x="30"  y="318">Parque Est.</text>
-            <text x="64"  y="152">Museu Hist.</text>
-          </g>
-
-          <!-- Nota de escala no canto inferior -->
-          <text x="8" y="452" font-size="10" fill="#475569" font-family="monospace">heptágono regular · representação esquemática</text>
-
-        </svg>
-
-        <!-- Botões de controle -->
-        <div style="display:flex;gap:12px;margin-top:16px;">
-          <button id="btn-play" onclick="iniciarDemo()"
-            style="padding:11px 28px;background:#10B981;color:#fff;border:none;border-radius:8px;font-family:var(--mono);font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:all .3s ease;box-shadow:0 0 10px rgba(16,185,129,0.3);" onmouseover="this.style.background='#059669'; this.style.boxShadow='0 0 15px rgba(16,185,129,0.5)';" onmouseout="this.style.background='#10B981'; this.style.boxShadow='0 0 10px rgba(16,185,129,0.3)';">
-            ▶ Iniciar Demo
-          </button>
-          <button onclick="resetDemo()"
-            style="padding:11px 22px;background:rgba(255,255,255,0.02);color:#94A3B8;border:1px solid rgba(255,255,255,0.08);border-radius:8px;font-family:var(--mono);font-size:13px;cursor:pointer;transition:all .3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(255,255,255,0.02)'; this.style.borderColor='rgba(255,255,255,0.08)'; this.style.color='#94A3B8';">
-            ↺ Reiniciar
-          </button>
-        </div>
-      </div>
-
-      <!-- PAINEL DIREITO: steps + métricas -->
-      <div style="flex:1;display:flex;flex-direction:column;gap:0;justify-content:center;">
-
-        <!-- Título do painel -->
-        <div style="font-family:var(--mono);font-size:11px;color:#10B981;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;font-weight:600;text-shadow:0 0 10px rgba(16,185,129,0.2);">
-          Ciclo Hamiltoniano C = v₁→v₂→v₇→v₄→v₃→v₆→v₅→v₁
-        </div>
-
-        <!-- step-0: PC→IM -->
-        <div class="step-item" id="step-0">
-          <div class="step-num">1</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₁→v₂</span>
-            &nbsp; Praça Central → Igreja Matriz
-          </div>
-          <div class="step-dist">0,6 km</div>
-        </div>
-
-        <!-- step-1: IM→MH -->
-        <div class="step-item" id="step-1">
-          <div class="step-num">2</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₂→v₇</span>
-            &nbsp; Igreja Matriz → Museu Histórico
-          </div>
-          <div class="step-dist">0,8 km</div>
-        </div>
-
-        <!-- step-2: MH→CC -->
-        <div class="step-item" id="step-2">
-          <div class="step-num">3</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₇→v₄</span>
-            &nbsp; Museu Histórico → Centro Comercial
-          </div>
-          <div class="step-dist">1,2 km</div>
-        </div>
-
-        <!-- step-3: CC→LC -->
-        <div class="step-item" id="step-3">
-          <div class="step-num">4</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₄→v₃</span>
-            &nbsp; Centro Comercial → Lojas Cerâmica
-          </div>
-          <div class="step-dist">2,0 km</div>
-        </div>
-
-        <!-- step-4: LC→PE -->
-        <div class="step-item" id="step-4">
-          <div class="step-num">5</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₃→v₆</span>
-            &nbsp; Lojas Cerâmica → Parque Estadual
-          </div>
-          <div class="step-dist">2,3 km</div>
-        </div>
-
-        <!-- step-5: PE→RM -->
-        <div class="step-item" id="step-5">
-          <div class="step-num">6</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₆→v₅</span>
-            &nbsp; Parque Estadual → Rio Mogi Guaçu
-          </div>
-          <div class="step-dist">1,0 km</div>
-        </div>
-
-        <!-- step-6: RM→PC (fechamento do ciclo) -->
-        <div class="step-item" id="step-6">
-          <div class="step-num">7</div>
-          <div class="step-text">
-            <span style="font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.4);font-weight:600;">v₅→v₁</span>
-            &nbsp; Rio Mogi Guaçu → Praça Central
-          </div>
-          <div class="step-dist">1,6 km</div>
-        </div>
-
-        <!-- Métricas e resultado -->
-        <div style="border-top:1px solid rgba(255,255,255,.07);margin-top:14px;padding-top:14px;display:flex;flex-direction:column;gap:8px;">
-
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;color:#94A3B8;font-family:var(--mono);">Total percorrido:</span>
-            <span id="total-km" style="font-family:var(--mono);font-size:20px;color:#10B981;font-weight:700;text-shadow:0 0 10px rgba(16,185,129,0.2);">0,0 km</span>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;color:#94A3B8;font-family:var(--mono);">Status:</span>
-            <span id="demo-status" style="font-family:var(--mono);font-size:13px;color:#94A3B8;">aguardando...</span>
-          </div>
-
-          <!-- Teorema: só aparece ao final -->
-          <div id="result-badge" style="display:none;margin-top:6px;">
-            <span class="badge" style="font-size:13px;padding:10px 18px;width:100%;justify-content:center;background:rgba(16,185,129,0.1) !important; border:1px solid rgba(16,185,129,0.3) !important; color:#34D399 !important; font-family:var(--sans); font-weight:600; border-radius:8px;">
-              ✓ Ciclo Hamiltoniano — cada vértice visitado exatamente 1×
-            </span>
-          </div>
-
-          <!-- Invariante matemático — sempre visível -->
-          <div style="margin-top:8px;padding:10px 14px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.12);border-radius:8px;">
-            <p style="font-family:var(--mono);font-size:11px;color:#4ADE80;line-height:1.6;margin:0;">
-              ∀ v ∈ V : grau(v) = 6 &nbsp;·&nbsp; |V| = 7 &nbsp;·&nbsp; |E| = 21<br>
-              Ciclo C visita cada v ∈ V exatamente uma vez<br>
-              Complexidade da busca: O(n!) = O(5040)
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rodapé -->
-  <div class="footer" style="background:rgba(13,17,23,0.95);border-top-color:rgba(255,255,255,0.06);">
-    <div class="secoes-barra" id="secoes-barra-s11">
-      <button class="secao-btn" data-sec="1" onclick="irPara(1)">Intro</button>
-      <button class="secao-btn" data-sec="2" onclick="irPara(3)">Teoria</button>
-      <button class="secao-btn" data-sec="3" onclick="irPara(6)">Aplicação</button>
-      <button class="secao-btn" data-sec="4" onclick="irPara(10)">Demo</button>
-    </div>
-    <div class="footer-left" style="color:#374151;">
-      Demo — Simulador HamilRoute
-      <div class="footer-dots" id="d11"></div>
-    </div>
-    <span class="slide-num" style="color:#94A3B8;">11 / 11</span>
+    <div class="footer-left">Demo — Simulador HamilRoute <div class="footer-dots" id="d9"></div></div>
+    <span class="slide-num">09 / 09</span>
   </div>
 </div>
 

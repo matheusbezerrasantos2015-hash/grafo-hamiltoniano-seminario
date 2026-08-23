@@ -47,19 +47,20 @@ tbody tr:hover td { background:var(--blue-pale); }
 pre { background:#0D1117; color:#E6EDF3; padding:28px; border-radius:14px; font-family:var(--mono); font-size:16px; line-height:1.8; overflow-x:auto; }
 .kw { color:#FF7B72; } .fn { color:#79C0FF; } .cm { color:#8B949E; font-style:italic; } .ok { color:#3FB950; }
 /* dark slides */
-#s1,#s2 { background:#0D1117; }
-#s9,#s10,#s11 { background:#080C14; }
-#s1 .footer,#s2 .footer,#s9 .footer,#s10 .footer,#s11 .footer { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); }
-#s1 .footer-left,#s2 .footer-left,#s9 .footer-left,#s10 .footer-left,#s11 .footer-left,
-#s1 .slide-num,#s2 .slide-num,#s9 .slide-num,#s10 .slide-num,#s11 .slide-num { color:#4A5568; }
-#s1 .footer-dots span,#s2 .footer-dots span,#s9 .footer-dots span,#s10 .footer-dots span,#s11 .footer-dots span { background:#2D3748; }
-#s1 .footer-dots span.on,#s2 .footer-dots span.on { background:var(--accent); }
-#s9 .footer-dots span.on,#s10 .footer-dots span.on,#s11 .footer-dots span.on { background:#22C55E; }
+#s1, #s6, #s7, #s8 { background:#0D1117; }
+#s9 { background:#080C14; }
+#s1 .footer,#s6 .footer,#s7 .footer,#s8 .footer,#s9 .footer { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); }
+#s1 .footer-left,#s6 .footer-left,#s7 .footer-left,#s8 .footer-left,#s9 .footer-left,
+#s1 .slide-num,#s6 .slide-num,#s7 .slide-num,#s8 .slide-num,#s9 .slide-num { color:#64748B; }
+#s1 .footer-dots span,#s6 .footer-dots span,#s7 .footer-dots span,#s8 .footer-dots span,#s9 .footer-dots span { background:#2D3748; }
+#s1 .footer-dots span.on,#s6 .footer-dots span.on,#s7 .footer-dots span.on,#s8 .footer-dots span.on { background:var(--accent); }
+#s9 .footer-dots span.on { background:#22C55E; }
 /* sec bars */
-#s1 .sec-bar,#s2 .sec-bar { background:linear-gradient(180deg,var(--accent),var(--blue)); }
-#s3 .sec-bar,#s4 .sec-bar { background:var(--sec2); }
-#s5 .sec-bar,#s6 .sec-bar,#s7 .sec-bar,#s8 .sec-bar { background:var(--sec3); }
-#s9 .sec-bar,#s10 .sec-bar,#s11 .sec-bar { background:var(--sec4); }
+#s1 .sec-bar { background:linear-gradient(180deg,var(--accent),var(--blue)); }
+#s2 .sec-bar { background:var(--sec1); }
+#s3 .sec-bar { background:var(--sec2); }
+#s4 .sec-bar,#s5 .sec-bar,#s6 .sec-bar,#s7 .sec-bar { background:var(--sec3); }
+#s8 .sec-bar,#s9 .sec-bar { background:var(--sec4); }
 /* graph demo */
 .graph-edge-bg { stroke:rgba(255,255,255,.07); stroke-width:1.5; fill:none; }
 .graph-edge-ham { stroke:#22C55E; stroke-width:4; fill:none; stroke-dasharray:700; stroke-dashoffset:700; stroke-linecap:round; transition:stroke-dashoffset 1s ease; }
@@ -79,20 +80,19 @@ pre { background:#0D1117; color:#E6EDF3; padding:28px; border-radius:14px; font-
 
 /* === CONTRASTE SLIDES ESCUROS === */
 #s1 .slide-subtitle,
-#s2 .slide-subtitle,
-#s1 [style*="opacity: 0.6"],
-#s1 [style*="opacity:0.6"],
-#s2 [style*="opacity: 0.6"],
-#s2 [style*="opacity:0.6"] {
+#s6 .slide-subtitle,
+#s7 .slide-subtitle,
+#s8 .slide-subtitle,
+#s9 .slide-subtitle {
   opacity: 1 !important;
   color: #CBD5E1 !important;
 }
 
 #s1 .b-white,
-#s2 .b-white,
-#s9 .b-white,
-#s10 .b-white,
-#s11 .b-white {
+#s6 .b-white,
+#s7 .b-white,
+#s8 .b-white,
+#s9 .b-white {
   background: rgba(255,255,255,0.1) !important;
   border: 1px solid rgba(255,255,255,0.2) !important;
   color: #F1F5F9 !important;
@@ -100,27 +100,27 @@ pre { background:#0D1117; color:#E6EDF3; padding:28px; border-radius:14px; font-
 
 /* Rodapé nos slides escuros */
 #s1 .footer,
-#s2 .footer,
-#s9 .footer,
-#s10 .footer,
-#s11 .footer {
+#s6 .footer,
+#s7 .footer,
+#s8 .footer,
+#s9 .footer {
   background: rgba(8,12,20,0.95) !important;
   border-top-color: rgba(255,255,255,0.06) !important;
 }
 
 #s1 .footer *,
-#s2 .footer *,
-#s9 .footer *,
-#s10 .footer *,
-#s11 .footer * {
+#s6 .footer *,
+#s7 .footer *,
+#s8 .footer *,
+#s9 .footer * {
   color: #94A3B8 !important;
 }
 
 #s1 .slide-num,
-#s2 .slide-num,
-#s9 .slide-num,
-#s10 .slide-num,
-#s11 .slide-num {
+#s6 .slide-num,
+#s7 .slide-num,
+#s8 .slide-num,
+#s9 .slide-num {
   color: #F1F5F9 !important;
 }
 
