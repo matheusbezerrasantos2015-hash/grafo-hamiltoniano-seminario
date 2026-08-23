@@ -50,6 +50,8 @@
       <!-- Canvas SVG do Grafo -->
       <div class="canvas-container">
         <div id="mapa"></div>
+        <!-- Botão para abrir/fechar legenda (visível só no mobile) -->
+        <button id="btn-legenda-toggle" aria-label="Abrir legenda do mapa" title="Legenda">ℹ️</button>
         <div class="legenda-mapa" id="legenda-mapa">
           <div class="legenda-titulo">Legenda</div>
           <div class="legenda-item">
@@ -351,6 +353,13 @@
         </summary>
         <div id="matriz-container" style="overflow-x:auto;margin-top:12px"></div>
       </details>
+
+      <!-- Card QR code — visível só no desktop (display:none no mobile via CSS) -->
+      <div class="card-qrcode" id="card-qrcode">
+        <p class="qrcode-label">📱 Teste no seu celular</p>
+        <img src="images/qrcode.png" alt="QR code do HamilRoute" class="qrcode-img">
+        <p class="qrcode-url">hamilroute.netlify.app</p>
+      </div>
 
     </div>
   </div>

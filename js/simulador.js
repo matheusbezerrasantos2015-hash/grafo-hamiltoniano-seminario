@@ -1237,3 +1237,23 @@ function atualizarEstatisticasBusca(resultado) {
   if (elTempo) elTempo.textContent = `${resultado.tempoMs.toFixed(1)} ms`;
   if (elF) elF.textContent = fatorial(resultado.n).toLocaleString('pt-BR');
 }
+
+/* === LEGENDA RECOLHÍVEL (MOBILE) === */
+(function inicializarLegendaMobile() {
+  const btn = document.getElementById('btn-legenda-toggle');
+  const legenda = document.getElementById('legenda-mapa');
+  if (!btn || !legenda) return;
+
+  // Ao clicar no botão, alterna entre aberto e fechado
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    legenda.classList.toggle('aberta');
+  });
+
+  // Ao clicar fora da legenda e do botão, fecha a legenda
+  document.addEventListener('click', (e) => {
+    if (!legenda.contains(e.target) && e.target !== btn) {
+      legenda.classList.remove('aberta');
+    }
+  });
+})();

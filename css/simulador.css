@@ -856,6 +856,57 @@ header p {
   flex-shrink: 0;
 }
 
+/* === BOTÃO TOGGLE DA LEGENDA (base — invisível no desktop, ativo no mobile) === */
+#btn-legenda-toggle {
+  display: none;               /* oculto no desktop */
+  position: absolute;
+  bottom: 20px;
+  left: 12px;
+  z-index: 1001;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: auto;
+  padding: 0;
+}
+
+/* === CARD QR CODE (desktop only — display:none no mobile) === */
+.card-qrcode {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  text-align: center;
+}
+.qrcode-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-bottom: 10px;
+}
+.qrcode-img {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+}
+.qrcode-url {
+  font-size: 10px;
+  color: var(--cor-secundaria);
+  font-family: var(--fonte-codigo);
+}
+
 /* ============================================================
    PAINEL LATERAL DIDÁTICO — v3.0
    ============================================================ */
@@ -1349,11 +1400,44 @@ header p {
     min-height: 280px;
   }
 
-  /* Legenda do mapa menor em tela estreita */
+  /* Legenda recolhível no mobile: oculta por padrão, mostra só o botão toggle */
   .legenda-mapa {
+    display: none;
+    pointer-events: auto;
+    bottom: 68px;
+    left: 12px;
     font-size: 11px;
     min-width: 140px;
     padding: 8px 10px;
+  }
+
+  .legenda-mapa.aberta {
+    display: block;
+    animation: pop-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Itens menores quando abertos no mobile */
+  .legenda-mapa.aberta .legenda-item {
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .legenda-mapa.aberta .legenda-circulo {
+    width: 12px;
+    height: 12px;
+  }
+  .legenda-mapa.aberta .legenda-linha-pont {
+    width: 12px;
+  }
+
+  /* Botão toggle — visível só no mobile */
+  #btn-legenda-toggle {
+    display: flex;
+  }
+
+  /* QR code: esconde completamente no mobile */
+  #card-qrcode {
+    display: none !important;
   }
 
   /* Telemetria: 2 colunas em vez de 3 em telas pequenas */
